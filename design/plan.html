@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitch Duel game plan</title>
+<title>Calcetto Bello game plan</title>
 <meta name="claude:search" content="Design plan and pixel-art screen mockups for a retro-style 5-a-side football game for two phones, played in the browser. Shows a side-on broadcast camera over a scrolling pitch, menu, room-code lobby, live match with radar and touch controls, chip shot, corner, throw-in, goal and full-time screens. Also covers WebRTC phone-to-phone play, rules, architecture and a milestone build plan.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@ pre{overflow-x:auto;background:var(--band);border-radius:12px;padding:14px;font-
 <header class="band hero">
   <div class="in grid">
     <div>
-      <h1>Pitch Duel</h1>
+      <h1>Calcetto Bello</h1>
       <p>Retro pixel football for two phones, in the spirit of the Java mobile games of the mid-2000s, but drawn crisp for today's screens.</p>
       <p>5-a-side on a scrolling pitch, filmed side-on like a TV broadcast. Throw-ins, corners and goal kicks. One phone hosts, the other joins with a room code or QR scan, and they play over a direct WebRTC link.</p>
       <div class="chips"><span class="chip">5 v 5 (4 + keeper)</span><span class="chip">Side-on broadcast camera</span><span class="chip">Pixel art, sharp HUD</span><span class="chip">Room code + QR</span></div>
@@ -226,7 +226,7 @@ tests/                sim unit tests + 2-browser test</code></pre>
   <div class="in">
     <h2>Three things left to confirm before building</h2>
     <div class="q">
-      <div><h3>Name and kits</h3><p>"Pitch Duel" with red vs blue is a placeholder. A kit picker with 6 to 8 colour pairs costs little.</p></div>
+      <div><h3>Name and kits</h3><p>"Calcetto Bello" with red vs blue is a placeholder. A kit picker with 6 to 8 colour pairs costs little.</p></div>
       <div><h3>Keeper control</h3><p>Proposed: the keeper is always computer-controlled. Alternative: you control your keeper when the ball is in your box.</p></div>
       <div><h3>Where it lives</h3><p>This repo (dusiaclaw/test) or a new repo, published with GitHub Pages from its main branch.</p></div>
     </div>
@@ -333,7 +333,7 @@ const play={cam:46,ball:[49.3,26.6,0],players:[['r',48,26,'run',0,1],['r',59,12,
 const playOv=S=>{const[a,b]=O(S.cam,48,26),[c,d]=O(S.cam,59,12);return radar(S)+hud(2,1,"1ST 12'")+`<path d="M${a} ${b-8}L${c} ${d-8}" stroke="#fff" stroke-width="1.1" stroke-dasharray="1 3" stroke-linecap="round"/><circle cx="${c}" cy="${d-1}" r="5" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/>`+marker(S,0)+pad(0)};
 
 const scenes=[
- ['Menu','Wide shot of the stadium behind a retro menu. Practice works offline on one phone.',{cam:40,players:[['r',37,24,'stand',0,1],['b',43,24,'stand',1,2],['r',30,16,'stand',0,3],['b',50,32,'stand',1,0]],ball:[40,24,0]},S=>dim(.55)+T(160,40,'PITCH DUEL',24,'#fff')+T(160,52,'5-A-SIDE FOOTBALL FOR TWO PHONES',5.6,'#cfe6d4',400)+
+ ['Menu','Wide shot of the stadium behind a retro menu. Practice works offline on one phone.',{cam:40,players:[['r',37,24,'stand',0,1],['b',43,24,'stand',1,2],['r',30,16,'stand',0,3],['b',50,32,'stand',1,0]],ball:[40,24,0]},S=>dim(.55)+T(160,40,'CALCETTO BELLO',24,'#fff')+T(160,52,'5-A-SIDE FOOTBALL FOR TWO PHONES',5.6,'#cfe6d4',400)+
    btn(110,64,100,16,'HOST MATCH',R)+btn(110,85,100,16,'JOIN MATCH',B)+btn(110,106,100,16,'PRACTICE','#ffffff','#10201a')+`<path d="M100 69l5 3.5-5 3.5z" fill="${Y}"/>`+T(160,138,'KITS · OPTIONS · HOW TO PLAY',5.2,'#cfe6d4',400)],
  ['Host lobby','The room code and QR code are shown together; the guest uses either. The join screen is the same panel with four empty boxes.',{cam:40},S=>dim(.72)+T(20,30,'ROOM CODE',7,'#cfe6d4','start',400)+
    ['K','Q','7','M'].map((c,i)=>`<rect x="${20+i*30}" y="36" width="25" height="30" rx="3" fill="#fff"/>`+T(32.5+i*30,58,c,18,'#10201a')).join('')+
