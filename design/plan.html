@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch Duel game plan</title>
+<meta name="claude:search" content="Design plan and screen mockups for a two-phone football game played in the browser. Shows landscape phone mockups of the menu, room-code lobby, join screen, live match with joystick and buttons, goal overlay and full-time screen, drawn in a flat tabletop style. Also covers how phones connect peer-to-peer with WebRTC, game rules, architecture and a milestone build plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a12);--ink:light-dark(#10201a,#eef5ef);--soft:light-dark(#4a5a52,#a9bdb0);--band:light-dark(#eaf4ec,#11281b);--line:light-dark(#d5e3d8,#244233);--red:#ff5a4e;--blue:#2f6bff;--pitch:#2f8a45;--yel:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.hero{background:var(--pitch);color:#fff}
+.hero p{color:#e4f5e8;font-size:17px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:rgba(0,0,0,.22);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.phone{background:#0d0f0e;border-radius:clamp(18px,3vw,34px);padding:clamp(6px,1vw,12px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phone svg{display:block;width:100%;height:auto;border-radius:clamp(12px,2vw,24px)}
+nav.scroll{display:flex;gap:6px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--band)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:28px}
+figure{margin:0}
+figcaption{margin-top:10px;font-size:15px;color:var(--soft)}
+figcaption b{color:var(--ink)}
+.alt{background:var(--band)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border-radius:14px;padding:12px 14px}
+.steps i{font-style:normal;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:700}
+.opt{border-radius:16px;padding:18px;background:var(--bg);margin-bottom:14px}
+.opt h3 span{font-size:13px;font-weight:500;color:#fff;background:var(--red);border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:500;color:#fff;white-space:nowrap}
+.t-s{background:var(--blue)}.t-h{background:#2f8a45}.t-o{background:var(--red)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.ctl div{background:var(--band);border-radius:14px;padding:16px}
+.ctl b{display:block;font-size:17px;margin-bottom:4px}
+.risk li{margin-bottom:10px;max-width:75ch}
+.q{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.q div{border:2px solid var(--red);border-radius:14px;padding:16px}
+.note{font-size:13px;color:var(--soft)}
+pre{overflow-x:auto;background:var(--band);border-radius:12px;padding:14px;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in grid">
+    <div>
+      <h1>Pitch Duel: football for two phones</h1>
+      <p>A browser game hosted on GitHub Pages. One phone hosts the match, the other joins with a 4-letter room code or a QR scan. The phones then talk directly over WebRTC, on the same WiFi or over mobile data.</p>
+      <p>Flat tabletop look, landscape, a joystick plus Pass and Shoot. You control the player nearest the ball; the computer runs your teammates and keeper.</p>
+      <div class="chips"><span class="chip">4 v 4 (3 + keeper)</span><span class="chip">Room code + QR fallback</span><span class="chip">Canvas 2D, no build step</span><span class="chip">Practice vs CPU on one phone</span></div>
+    </div>
+    <figure><div class="phone" id="hero"></div></figure>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+  <a href="#screens">Screens</a><a href="#connect">Connecting</a><a href="#gameplay">Gameplay</a><a href="#tech">Architecture</a><a href="#build">Build plan</a><a href="#risks">Risks</a><a href="#decide">Decisions</a>
+</nav>
+
+<section class="band" id="screens">
+  <div class="in">
+    <h2>Every screen fits one landscape phone, with no scrolling camera</h2>
+    <p>With 4 players a side, the whole pitch fits on screen like a table game. That keeps it readable and removes a camera system from the build.</p>
+    <div class="shots" id="shots"></div>
+    <p class="note" style="margin-top:18px">Scores, names and stats in the mockups are sample content. The QR pattern is decorative.</p>
+  </div>
+</section>
+
+<section class="band alt" id="connect">
+  <div class="in">
+    <h2>Phones connect directly with WebRTC; a relay is used only for the handshake</h2>
+    <div class="two">
+      <div>
+        <p>Browsers can't do phone-to-phone Bluetooth: iPhone has no Web Bluetooth, and Android can't act as a Bluetooth device. They also can't open raw WiFi sockets. WebRTC data channels are the one live peer-to-peer link every mobile browser supports.</p>
+        <div class="opt">
+          <h3>Room code <span>default</span></h3>
+          <p>The host gets a code such as <b>KQ7M</b>. A free public signalling server (PeerJS cloud) passes the connection details between the phones once, under 2 KB. After that it's out of the loop. This works on WiFi and on 4G/5G.</p>
+        </div>
+        <div class="opt">
+          <h3>QR scan</h3>
+          <p>No server at all. The host shows a QR code, the guest scans it and shows an answer QR, and the host scans that. It works offline on the same WiFi. The camera uses the built-in barcode scanner where the browser has one (Android Chrome), with a small JS decoder elsewhere.</p>
+        </div>
+      </div>
+      <div>
+        <svg id="net" viewBox="0 0 520 300" role="img" aria-label="Diagram: two phones exchange details once through a relay, then play over a direct link" style="width:100%;height:auto"></svg>
+        <ol class="steps">
+          <li><i>1</i><div>The host taps <b>Host match</b> and gets a room code and a QR code.</div></li>
+          <li><i>2</i><div>The guest types the code (or scans the QR) and the phones swap connection details.</div></li>
+          <li><i>3</i><div>A direct data channel opens. The guest sends joystick input about 60 times a second. The host runs the physics and sends the positions back 30 times a second.</div></li>
+          <li><i>4</i><div>The guest draws about 60 ms behind and smooths between updates, so movement looks fluid even with some lag.</div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gameplay">
+  <div class="in">
+    <h2>Two buttons, one stick, and the game switches players for you</h2>
+    <div class="ctl" id="ctl"></div>
+    <div class="two" style="margin-top:28px">
+      <div>
+        <h3>Match rules (v1)</h3>
+        <ul>
+          <li>4 v 4: three outfield players and a computer keeper per side.</li>
+          <li>Two halves of 3 minutes (2, 3 or 5 selectable). Teams switch ends at half time.</li>
+          <li>Walls around the pitch, like table football: the ball bounces back, so there are no throw-ins or corners.</li>
+          <li>No offside and no fouls. Body contact knocks the ball loose.</li>
+          <li>Kick-off after each goal, to the team that conceded.</li>
+          <li>Draw at full time: golden goal for up to 1 minute, then a draw.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Computer teammates</h3>
+        <ul>
+          <li>Each player has a formation slot that shifts with the ball: compact when defending, wide when attacking.</li>
+          <li>Teammates without the ball move into space ahead and to the side, so passes have a target.</li>
+          <li>Defenders mark the nearest opponent and close the passing lane.</li>
+          <li>The keeper moves along an arc in front of goal, rushes out to loose balls in the box, and saves based on reach and reaction time.</li>
+          <li>Practice mode uses the same AI to control the whole opposing team.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tech">
+  <div class="in">
+    <h2>Plain JavaScript and Canvas, one physics engine on the host</h2>
+    <div class="two">
+      <div>
+        <p><b>Host-authoritative.</b> Only the host simulates, at a fixed 60 steps a second, so the two phones never disagree. The guest is a "smart screen" that sends input and draws snapshots. A snapshot is 8 players + ball + score + clock, about 100 bytes, or about 3 KB/s.</p>
+        <p><b>Same code for every mode.</b> Practice vs CPU runs the host loop with an AI in place of the remote input. That gives a playable game before any networking exists, and it's the main test bed.</p>
+        <p><b>No build step.</b> ES modules served straight from GitHub Pages. The only external library is PeerJS (room codes), plus a small QR library, both pinned from a CDN.</p>
+        <p><b>Installable.</b> A web app manifest allows Add to Home Screen, fullscreen and landscape. On iPhone, which can't lock orientation, a "rotate your phone" screen appears in portrait.</p>
+      </div>
+      <div>
+<pre><code>index.html          menus + canvas
+css/style.css
+js/main.js          screen router, game loop
+js/sim/physics.js   ball, players, walls, collisions
+js/sim/match.js     rules: kick-off, goals, clock
+js/sim/ai.js        teammates, keeper, CPU team
+js/render/draw.js   pitch, tokens, HUD
+js/input/touch.js   joystick + buttons
+js/net/peer.js      PeerJS room code
+js/net/qr.js        manual SDP via QR
+js/net/protocol.js  input + snapshot encoding
+js/audio.js         kicks, whistle, crowd (WebAudio)
+manifest.webmanifest
+tests/              sim unit tests + 2-browser test</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="build">
+  <div class="in">
+    <h2>Seven milestones, each playable, most suited to a cheaper model</h2>
+    <p>Each milestone is a small, testable task with a written spec, so it can go to a subagent. I'd keep the physics and the network sync on the stronger model (or at least review them there), because bugs in those are subtle.</p>
+    <table class="stack">
+      <thead><tr><th>Milestone</th><th>Result you can try</th><th>Suggested model</th></tr></thead>
+      <tbody id="ms"></tbody>
+    </table>
+    <p class="note" style="margin-top:12px">Testing: the simulation gets unit tests in Node. Networking gets tested with two headless browsers against a local signalling server. A real two-phone test needs you, at the end of milestones 4 and 5.</p>
+  </div>
+</section>
+
+<section class="band alt" id="risks">
+  <div class="in">
+    <h2>What could get in the way</h2>
+    <ul class="risk">
+      <li><b>Mobile data on both phones.</b> Some carrier networks block direct links. A paid relay (TURN) would fix this, but there's no reliable free one. Same-WiFi play is the dependable path; the lobby will show a clear "couldn't connect, try the same WiFi" message.</li>
+      <li><b>Guest or office WiFi</b> often isolates devices from each other. Then the fallback is mobile data or a phone hotspot.</li>
+      <li><b>Free signalling server.</b> PeerJS cloud has no uptime guarantee. If it's down, QR mode still works, and we can later switch to another free signalling option without touching the game.</li>
+      <li><b>Lag feel for the guest.</b> Inputs take one round trip, about 20 to 60 ms on WiFi. That's fine for football. If it feels sluggish, v2 can add local prediction for the guest's own player.</li>
+      <li><b>iPhone quirks.</b> No orientation lock, no vibration, and audio only starts after a tap. All are handled with small workarounds.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="decide">
+  <div class="in">
+    <h2>Four things to confirm before implementation</h2>
+    <div class="q">
+      <div><h3>Team size</h3><p>4 v 4 is proposed (fits one screen). 3 v 3 is faster and simpler; 5 v 5 starts to feel crowded.</p></div>
+      <div><h3>Walls or out of play</h3><p>Proposed: walls (tabletop). Throw-ins and corners add rules, set pieces and more AI work.</p></div>
+      <div><h3>Name and colours</h3><p>"Pitch Duel", coral vs blue are placeholders. Teams could also pick from several kits.</p></div>
+      <div><h3>Where it lives</h3><p>This repo (dusiaclaw/test) or a new repo, published with GitHub Pages from its main branch.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const R='#ff5a4e',B='#2f6bff',Y='#ffd23f',F="font-family:Rubik,system-ui,sans-serif";
+const L={x:54,y:34,w:672,h:292};const MX=390,MY=180;
+const txt=(x,y,s,size,w=700,fill='#fff',a='middle',extra='')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${size}" font-weight="${w}" fill="${fill}" style="${F}" ${extra}>${s}</text>`;
+
+function pitch(id){
+  let s=`<defs><pattern id="net${id}" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L5 5M5 0L0 5" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></pattern><radialGradient id="lit${id}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>`;
+  s+=`<rect width="780" height="360" fill="#123b22"/><rect x="10" y="6" width="760" height="348" rx="26" fill="#17472a"/><rect x="16" y="12" width="748" height="336" rx="22" fill="#1d5a33"/>`;
+  for(let i=0;i<14;i++)s+=`<rect x="${30+i*51.43}" y="20" width="51.5" height="320" fill="${i%2?'#348f47':'#3a9a4e'}"/>`;
+  s+=`<rect x="30" y="20" width="720" height="320" fill="url(#lit${id})"/>`;
+  const st='fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"';
+  s+=`<rect x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" rx="4" ${st}/><line x1="${MX}" y1="${L.y}" x2="${MX}" y2="${L.y+L.h}" ${st}/><circle cx="${MX}" cy="${MY}" r="44" ${st}/><circle cx="${MX}" cy="${MY}" r="3.5" fill="#fff"/>`;
+  for(const side of[0,1]){
+    const x=side?L.x+L.w:L.x,d=side?-1:1;
+    s+=`<rect x="${side?x-100:x}" y="95" width="100" height="170" ${st}/><rect x="${side?x-34:x}" y="135" width="34" height="90" ${st}/><circle cx="${x+d*72}" cy="${MY}" r="3" fill="#fff"/>`;
+    s+=`<path d="M${x+d*100} 150 A40 40 0 0 ${side?0:1} ${x+d*100} 210" ${st}/>`;
+    s+=`<rect x="${side?x:x-18}" y="148" width="18" height="64" fill="url(#net${id})"/><path d="M${x} 148 h${-d*18} v64 h${d*18}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>`;
+  }
+  return s;
+}
+function tok(x,y,c,n,ang=0,o={}){
+  const r=13,a=ang*Math.PI/180,nx=x+Math.cos(a)*(r-3),ny=y+Math.sin(a)*(r-3);
+  let s=`<ellipse cx="${x+3}" cy="${y+5}" rx="${r}" ry="${r*.8}" fill="#000" opacity=".28"/>`;
+  if(o.you)s+=`<circle cx="${x}" cy="${y}" r="${r+7}" fill="none" stroke="${Y}" stroke-width="3" stroke-dasharray="6 4"/><path d="M${x-6} ${y-r-16}h12l-6 8z" fill="${Y}"/>`;
+  s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${o.gk?(c===R?'#c93a30':'#1f4fc4'):c}" stroke="#fff" stroke-width="2.5"/><circle cx="${nx}" cy="${ny}" r="3.4" fill="#fff"/>`;
+  s+=txt(x,y+4.5,o.gk?'GK':n,o.gk?10:12,800);
+  return s;
+}
+const ball=(x,y)=>`<ellipse cx="${x+2}" cy="${y+4}" rx="6" ry="4.5" fill="#000" opacity=".3"/><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#1a1a1a" stroke-width="1"/><path d="M${x-2} ${y-2.5}l2.5-1 2.2 1.6-.9 2.6h-2.8z" fill="#1a1a1a"/>`;
+const btn=(x,y,w,h,label,fill,ink='#fff',size=18)=>`<rect x="${x}" y="${y+4}" width="${w}" height="${h}" rx="${h/2}" fill="#000" opacity=".25"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" fill="${fill}"/>`+txt(x+w/2,y+h/2+size*.36,label,size,700,ink);
+const dim=(o=.55)=>`<rect width="780" height="360" fill="#0a1a10" opacity="${o}"/>`;
+
+function scoreHud(a,b,t){
+  return `<rect x="318" y="10" width="144" height="34" rx="17" fill="#0b1912" opacity=".82"/><rect x="326" y="16" width="22" height="22" rx="6" fill="${R}"/><rect x="432" y="16" width="22" height="22" rx="6" fill="${B}"/>`+
+  txt(372,33,a,20,800)+txt(390,32,'–',18,500,'#cfe')+txt(408,33,b,20,800)+
+  `<rect x="350" y="48" width="80" height="20" rx="10" fill="#0b1912" opacity=".7"/>`+txt(390,62,t,12,500,'#dfe');
+}
+function controls(){
+  let s=`<circle cx="92" cy="278" r="56" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="114" cy="268" r="25" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="2"/>`;
+  s+=`<circle cx="618" cy="300" r="28" fill="${B}" fill-opacity=".85" stroke="#fff" stroke-width="2"/>`+txt(618,305,'Pass',14,700);
+  s+=`<circle cx="694" cy="262" r="38" fill="${R}" fill-opacity=".9" stroke="#fff" stroke-width="2"/><circle cx="694" cy="262" r="45" fill="none" stroke="${Y}" stroke-width="5" stroke-linecap="round" stroke-dasharray="180 400" transform="rotate(-90 694 262)"/>`+txt(694,267,'Shoot',15,700);
+  s+=`<circle cx="745" cy="28" r="15" fill="#0b1912" opacity=".75"/><rect x="739" y="21" width="4" height="14" rx="1" fill="#fff"/><rect x="747" y="21" width="4" height="14" rx="1" fill="#fff"/>`;
+  s+=`<rect x="22" y="14" width="86" height="24" rx="12" fill="#0b1912" opacity=".75"/><circle cx="36" cy="26" r="4.5" fill="#4be37a"/>`+txt(72,31,'24 ms',12,500,'#dfe');
+  return s;
+}
+function match(){
+  let s=pitch('m');
+  s+=`<path d="M470 175 L585 100" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".9"/><circle cx="585" cy="100" r="20" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>`;
+  s+=tok(72,180,R,1,0,{gk:1})+tok(255,245,R,2,-20)+tok(588,98,R,7,150)+tok(470,175,R,10,-10,{you:1});
+  s+=tok(708,182,B,1,180,{gk:1})+tok(560,172,B,4,190)+tok(440,252,B,5,-120)+tok(332,128,B,8,20);
+  s+=ball(487,172)+scoreHud(2,1,"1st half  03:12")+controls();
+  return s;
+}
+function svg(inner,label){return `<svg viewBox="0 0 780 360" role="img" aria-label="${label}">${inner}</svg>`}
+
+function qr(x,y,size){
+  const n=21,m=size/n;let s=`<rect x="${x-10}" y="${y-10}" width="${size+20}" height="${size+20}" rx="12" fill="#fff"/>`;let seed=7;
+  const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const fin=(i,j)=>(i<7&&j<7)||(i<7&&j>13)||(i>13&&j<7);
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    let on;
+    if(fin(i,j)){const a=i>13?i-14:i,b=j>13?j-14:j;on=a===0||a===6||b===0||b===6||(a>1&&a<5&&b>1&&b<5)}
+    else on=rnd()>.52;
+    if(on)s+=`<rect x="${x+j*m}" y="${y+i*m}" width="${m+.3}" height="${m+.3}" fill="#10201a"/>`;
+  }
+  return s;
+}
+const screens=[
+ ['Menu','Three choices. Practice works offline on one phone.',()=>{
+   let s=pitch('a')+dim(.6);
+   s+=tok(150,250,R,10,-30)+tok(630,110,B,7,150)+ball(176,236);
+   s+=txt(390,118,'Pitch Duel',58,800)+txt(390,150,'4-a-side football for two phones',17,400,'#cfe6d4');
+   s+=btn(270,180,240,46,'Host match',R)+btn(270,236,240,46,'Join match',B)+btn(270,292,240,40,'Practice vs CPU','#fff','#10201a',16);
+   return s}],
+ ['Host lobby','The room code and the QR code are shown together; the guest uses either one.',()=>{
+   let s=pitch('b')+dim(.72);
+   s+=txt(60,74,'Room code',18,500,'#cfe6d4','start');
+   'KQ7M'.split('').forEach((c,i)=>{s+=`<rect x="${60+i*76}" y="90" width="64" height="78" rx="14" fill="#fff"/>`+txt(92+i*76,146,c,44,800,'#10201a')});
+   s+=txt(60,200,'Tell your friend this code, or let them scan the QR code.',15,400,'#e4f5e8','start');
+   s+=`<rect x="60" y="222" width="300" height="40" rx="20" fill="#0b1912" opacity=".8"/><circle cx="84" cy="242" r="6" fill="${Y}"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>`+txt(100,247,'Waiting for player 2…',15,500,'#fff','start');
+   s+=btn(60,284,170,40,'3 min halves','#ffffff22','#fff',15)+btn(242,284,118,40,'Red kit',R,'#fff',15);
+   s+=qr(530,80,170)+txt(615,292,'Same WiFi? Scan to join',14,500,'#e4f5e8');
+   return s}],
+ ['Join','Type the code; the keyboard appears in letters-only mode. "Scan QR" opens the camera.',()=>{
+   let s=pitch('c')+dim(.72);
+   s+=txt(390,70,'Enter room code',24,700);
+   'KQ7'.split('').concat(['']).forEach((c,i)=>{const x=232+i*82;s+=`<rect x="${x}" y="92" width="68" height="82" rx="14" fill="#fff" ${c?'':`stroke="${Y}" stroke-width="4"`}/>`+(c?txt(x+34,150,c,46,800,'#10201a'):`<rect x="${x+32}" y="112" width="3" height="42" fill="#10201a"/>`)});
+   s+=btn(290,200,200,48,'Join',B)+btn(290,262,200,42,'Scan QR instead','#fff','#10201a',16);
+   s+=txt(390,336,'Tip: both phones on the same WiFi gives the smoothest game.',13,400,'#cfe6d4');
+   return s}],
+ ['Match','The player you control has a yellow ring. The dotted line shows where Pass will go. Holding Shoot fills the yellow power ring.',match],
+ ['Goal','A short slow-motion replay of the ball, then kick-off.',()=>{
+   let s=pitch('e');
+   s+=tok(700,170,R,10,0)+tok(712,206,B,1,200,{gk:1})+ball(738,176)+dim(.45);
+   s+=`<rect x="0" y="120" width="780" height="110" fill="${R}"/>`+txt(390,188,'Goal!',64,800)+txt(390,216,'No. 10 · 31st minute',16,500,'#ffe5e2');
+   s+=scoreHud(3,1,"2nd half  01:05");
+   return s}],
+ ['Full time','Simple stats from the host, then one tap to rematch on both phones.',()=>{
+   let s=pitch('f')+dim(.78);
+   s+=txt(390,62,'Full time',20,500,'#cfe6d4');
+   s+=`<rect x="236" y="78" width="96" height="76" rx="16" fill="${R}"/><rect x="448" y="78" width="96" height="76" rx="16" fill="${B}"/>`+txt(284,132,'3',46,800)+txt(496,132,'1',46,800)+txt(390,128,'–',34,500,'#cfe6d4');
+   const st=[['Shots','9','4'],['Possession','58%','42%'],['Passes','41','27']];
+   st.forEach((r,i)=>{const y=190+i*34;s+=txt(284,y,r[1],18,700)+txt(390,y,r[0],15,400,'#cfe6d4')+txt(496,y,r[2],18,700)});
+   s+=btn(232,300,150,44,'Rematch',R)+btn(398,300,150,44,'Menu','#fff','#10201a');
+   return s}],
+];
+document.getElementById('hero').innerHTML=svg(match(),'Match screen mockup');
+document.getElementById('shots').innerHTML=screens.map(([t,c,f])=>`<figure><div class="phone">${svg(f(),t+' screen mockup')}</div><figcaption><b>${t}.</b> ${c}</figcaption></figure>`).join('');
+
+const net=document.getElementById('net');
+const ph=(x,lab,col)=>`<rect x="${x}" y="150" width="120" height="66" rx="14" fill="#0d0f0e"/><rect x="${x+7}" y="157" width="106" height="52" rx="8" fill="#2f8a45"/>${tok(x+60,183,col,lab==='Host'?'10':'7',0)}`+txt(x+60,240,lab,15,700,'currentColor');
+net.innerHTML=`<style>text{fill:currentColor}</style>
+<rect x="190" y="14" width="140" height="56" rx="28" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/>`+txt(260,40,'Signalling',15,700,'currentColor')+txt(260,58,'room code only',12,400,'currentColor')+
+`<path d="M90 146 Q120 60 188 46" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/><path d="M430 146 Q400 60 332 46" fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 5"/>`+
+ph(30,'Host',R)+ph(370,'Guest',B)+
+`<path d="M160 172 H360" stroke="${B}" stroke-width="4" marker-end="url(#ah)"/><path d="M360 196 H160" stroke="${R}" stroke-width="4" marker-end="url(#ah2)"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${B}"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${R}"/></marker></defs>`+
+txt(260,164,'input 60×/s',13,500,'currentColor')+txt(260,216,'game state 30×/s',13,500,'currentColor')+txt(260,280,'Direct WebRTC link · same WiFi or mobile data',13,400,'currentColor');
+
+const ctl=[['Joystick','Move the active player. Push fully to sprint for a short burst.'],['Pass (tap)','Ground pass to the teammate the stick points at. With no direction, it goes to the nearest teammate.'],['Shoot (hold)','Hold to charge power, release to shoot toward goal, aimed with the stick. Long hold = lob.'],['Without the ball','Pass becomes Switch player and Shoot becomes Tackle. Control also switches automatically to the player nearest the ball.']];
+document.getElementById('ctl').innerHTML=ctl.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+
+const T={s:['Sonnet','t-s'],h:['Haiku','t-h'],o:['Opus (or review)','t-o']};
+const ms=[
+ ['1 · Pitch and physics','A ball you can kick around with one player on a phone. Walls, goals, friction, collisions, unit tests.','o'],
+ ['2 · Touch controls and HUD','Joystick, Pass, Shoot with power, score and clock, landscape and rotate screen.','s'],
+ ['3 · Teams and AI','Full 4 v 4 Practice vs CPU: formations, auto-switching, keeper, kick-offs, halves, full time.','o'],
+ ['4 · Online via room code','Host and Join over PeerJS, input and snapshot protocol, smoothing, disconnect handling.','o'],
+ ['5 · QR fallback','Offer and answer QR codes, camera scanner, offline same-WiFi play.','s'],
+ ['6 · Polish','Menus as in the mockups, sounds, goal replay, vibration, stats, rematch, install as an app.','s'],
+ ['7 · Publish','GitHub Pages setup, README with how to play, final two-phone test.','h'],
+];
+document.getElementById('ms').innerHTML=ms.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td><span class="tag ${T[c][1]}">${T[c][0]}</span></td></tr>`).join('');
+}
+</script>
+</body>
+</html>
