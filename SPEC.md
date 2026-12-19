@@ -160,3 +160,12 @@ QR helpers (js/net/qrcodes.js): `drawQR(canvas, text)` using global `qrcode` (ty
 - No frameworks. No external network requests except PeerJS signalling and Google Fonts.
 - Everything must work when served from a sub-path (relative URLs only).
 - Mobile first: landscape, 360-430 px tall viewports, notches (use env(safe-area-inset-*)).
+
+## v1.1 additions: sprint, tackles, pressing
+
+- Input gains `sprint` (bool, true while held): `input = { mx, my, pass, shoot, sprint }`. Controls: a SPRINT button (hold) and keyboard Shift or L. `controls.read()` returns `sprint`; `controls.setEnergy(v)` (0..1) draws a thin energy ring/bar on the SPRINT button; `controls.setLabels` also accepts `sprint` text.
+- Every player has `stam` 0..1 (energy, packed in snapshots). Sprinting drains it (about 4 s from full); it regrows slowly while jogging and faster when walking or standing. Below 0.05 a player cannot sprint until it is back above 0.25 ("tired").
+- Player `sprint` (bool, packed) is true while that player is sprinting (renderer: faster run cycle, small dust puffs optional).
+- New animations (appended to the anim list): `'slide'` (slide tackle: player on the ground sliding feet first in the facing direction, about 0.45 s), `'poke'` (standing tackle: leg stretched forward, about 0.25 s). `'down'` remains "knocked over / getting up".
+- Renderer: an energy bar for the player you control: a small pixel bar (green, yellow under 50 %, red under 25 %, flashing when tired) just above the yellow marker of `state.active[view.myTeam]`, and a larger bar labelled ENERGY in the HUD under the score/clock box. Also show a small bar above any player of your team who is sprinting.
+- Pressing: while a human team has no ball and PASS is held longer than 0.25 s, one AI teammate (the nearest other outfield player) runs at the ball carrier too. `state.press` = [index or -1, index or -1] per team (packed); the renderer draws a small red chevron above a pressing teammate.

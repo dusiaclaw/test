@@ -1,7 +1,7 @@
 // Nutmeg Derby renderer. API: createRenderer(container) -> { render(state, view, dt), resize() }
 import { geo, setHeight, heightFor, createCamera, worldToScreen, VW, PL, PD } from './camera.js';
 import { initPitch, drawBackground, drawLines, drawGoalNet, drawGoalFrame, drawFlag } from './pitch.js';
-import { makePalette, frameFor, drawPlayer, drawBall } from './sprites.js';
+import { bakePlayer, frameFor, drawPlayer, drawBall } from './sprites.js';
 import { createHud } from './hud.js';
 import { resolveKits } from './kits.js';
 
@@ -28,7 +28,7 @@ export function createRenderer(container) {
   // reusable draw list
   const keys = new Float32Array(32), kind = new Uint8Array(32), arg = new Uint8Array(32), order = new Uint8Array(32);
   const pvx = new Float32Array(10), pvy = new Float32Array(10);
-  const pals = Array.from({ length: 10 }, () => new Uint32Array(8));
+  const sprs = new Array(10).fill(null);
   const palKey = new Int32Array(10).fill(-1);
 
   function resize() {
@@ -89,12 +89,12 @@ export function createRenderer(container) {
         case K_PLAYER: {
           const p = ps[a];
           const pk = kitsOut[p.team] * 4 + (p.role === 'gk' ? 1 : 0) + (a << 8);
-          if (palKey[a] !== pk) { makePalette(pals[a], kitsOut[p.team], p.role === 'gk', a); palKey[a] = pk; }
+          if (palKey[a] !== pk) { sprs[a] = bakePlayer(kitsOut[p.team], p.role === 'gk', a); palKey[a] = pk; }
           const s = worldToScreen(cx, pvx[a], pvy[a], 0, tA);
           const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
-          const fr = frameFor(p.anim, p.animTime || 0, speed);
+          const fr = frameFor(p.anim, p.animTime || 0, speed, p.sprint === true);
           const face = flip ? -p.face : p.face;
-          drawPlayer(buf, s[0], s[1], fr, pals[a], face < 0, p.anim, p.animTime || 0);
+          drawPlayer(buf, s[0], s[1], fr, sprs[a], face < 0, p.anim, p.animTime || 0, p.sprint === true);
           break;
         }
         case K_BALL:

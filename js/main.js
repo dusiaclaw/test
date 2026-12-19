@@ -10,7 +10,7 @@ import { createUI } from './ui.js';
 import { hostRoom, joinRoom } from './net/peer.js';
 import { createOffer, answerOffer } from './net/manual.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.1.0';
 
 const gameEl = document.getElementById('game');
 const renderer = createRenderer(gameEl);
@@ -188,7 +188,7 @@ function onMessage(m) {
       break;
     }
     case 'in':
-      if (mode === 'host') { const i = m.i; remoteInput = { mx: i[0], my: i[1], pass: !!i[2], shoot: !!i[3] }; lastRemote = performance.now(); }
+      if (mode === 'host') { const i = m.i; remoteInput = { mx: i[0], my: i[1], pass: !!i[2], shoot: !!i[3], sprint: !!i[4] }; lastRemote = performance.now(); }
       break;
     case 'ping': link && link.send({ t: 'pong', k: m.k }); break;
     case 'pong': if (m.k === pingSent) view.ping = Math.round(performance.now() - pingSent); break;
@@ -248,15 +248,17 @@ function resultData() {
 function localInput() {
   const c = controls.read();
   const f = view.flip ? -1 : 1;
-  return { mx: c.mx * f, my: c.my * f, pass: c.pass, shoot: c.shoot };
+  return { mx: c.mx * f, my: c.my * f, pass: c.pass, shoot: c.shoot, sprint: !!c.sprint };
 }
 
 function updateLabels(s) {
   const me = view.myTeam, o = s.ball.owner;
   if (s.setPiece && s.setPiece.team === me && s.phase !== 'play') controls.setLabels({ pass: 'SHORT', shoot: 'LONG' });
   else if (o >= 0 && s.players[o].team === me) controls.setLabels({ pass: 'PASS', shoot: 'SHOOT' });
-  else controls.setLabels({ pass: 'SWITCH', shoot: 'TACKLE' });
+  else controls.setLabels({ pass: 'PRESS', shoot: 'TACKLE' });
   controls.setCharge(s.charge[me] || 0);
+  const ap = s.players[s.active[me]];
+  if (controls.setEnergy && ap) controls.setEnergy(ap.tired ? 0 : (ap.stam ?? 1));
 }
 
 // ------------------------------------------------------------- loop
@@ -303,10 +305,10 @@ function localFrame(now, dt) {
 function guestFrame(now, dt) {
   if (!guestBase) { if (S) renderer.render(S, view, dt); return; }
   // send input
-  const inp = paused ? { mx: 0, my: 0, pass: false, shoot: false } : localInput();
-  const key = [inp.mx.toFixed(2), inp.my.toFixed(2), inp.pass ? 1 : 0, inp.shoot ? 1 : 0].join();
+  const inp = paused ? { mx: 0, my: 0, pass: false, shoot: false, sprint: false } : localInput();
+  const key = [inp.mx.toFixed(2), inp.my.toFixed(2), inp.pass ? 1 : 0, inp.shoot ? 1 : 0, inp.sprint ? 1 : 0].join();
   if (link && (key !== lastSentInput || now - lastSentAt > 100)) {
-    link.send({ t: 'in', i: [+inp.mx.toFixed(2), +inp.my.toFixed(2), inp.pass ? 1 : 0, inp.shoot ? 1 : 0] });
+    link.send({ t: 'in', i: [+inp.mx.toFixed(2), +inp.my.toFixed(2), inp.pass ? 1 : 0, inp.shoot ? 1 : 0, inp.sprint ? 1 : 0] });
     lastSentInput = key; lastSentAt = now;
   }
   pingLoop(now, dt);

@@ -1,6 +1,7 @@
 // Match rules: phases, possession, passing, shooting, set pieces, clock.
 import {
   PL, PD, MID_Y, GOAL_Y0, GOAL_Y1, GOAL_H, DT, SPEED, SPRINT, DRIBBLE_SPEED, STAMINA,
+  TIRED_LOW, TIRED_OK, REGEN_JOG, REGEN_WALK, POKE_TIME, SLIDE_TIME,
   GRAVITY, CONTROL_DIST, GK_REACH, DRIBBLE_OFFSET, CHARGE_TIME, SET_PIECE_AUTO, CPU_SET_PIECE,
   GOAL_PAUSE, HALFTIME_PAUSE, GOLDEN_GOAL, FORMATION,
 } from './constants.js';
@@ -11,7 +12,23 @@ import { createMatch } from './state.js';
 export { createMatch };
 
 const SET_PIECES = ['kickoff', 'throwin', 'corner', 'goalkick'];
-const NO_INPUT = { mx: 0, my: 0, pass: false, shoot: false };
+const NO_INPUT = { mx: 0, my: 0, pass: false, shoot: false, sprint: false };
+
+/** Can this player sprint right now? */
+export const canSprint = p => !p.tired && p.stam > TIRED_LOW;
+
+/** Update energy after movement. */
+function energy(p, dt) {
+  const sp = len(p.vx, p.vy);
+  p.sprint = p.want && canSprint(p) && sp > SPEED * 0.8;
+  if (p.sprint) {
+    p.stam = Math.max(0, p.stam - dt / STAMINA);
+    if (p.stam <= TIRED_LOW) p.tired = true;
+  } else {
+    p.stam = Math.min(1, p.stam + dt * (sp > 4 ? REGEN_JOG : REGEN_WALK));
+    if (p.tired && p.stam >= TIRED_OK) p.tired = false;
+  }
+}
 
 function setAnim(p, a, lock = 0) {
   if (p.anim !== a) { p.anim = a; p.animTime = 0; }
@@ -34,7 +51,11 @@ export function step(s, inputs = [], dt = DT) {
     if (p.stun > 0) p.stun -= dt;
     if (p.cool > 0) p.cool -= dt;
     if (p.lockAnim > 0) p.lockAnim -= dt;
-    if (p.tackle > 0) { p.tackle -= dt; if (p.tackle <= 0) { p.stun = 0.35; } }
+    if (p.tackle > 0) {
+      p.tackle -= dt;
+      if (p.tackleKind === 'slide') { p.vx *= 1 - 2.4 * dt; p.vy *= 1 - 2.4 * dt; }
+      if (p.tackle <= 0) { p.stun = p.tackleKind === 'slide' ? 0.55 : 0; p.cool = 0.15; if (p.tackleKind === 'poke') { p.vx *= 0.3; p.vy *= 0.3; } }
+    }
   }
   for (const c of s.ctl) if (c.switchLock > 0) c.switchLock -= dt;
 
@@ -62,7 +83,8 @@ export function step(s, inputs = [], dt = DT) {
     if (s.phase === 'goal' || s.phase === 'fulltime') {
       if (p.anim === 'up') continue;
     }
-    if (p.tackle > 0 || p.stun > 0) setAnim(p, 'down');
+    if (p.tackle > 0) setAnim(p, p.tackleKind === 'slide' ? 'slide' : 'poke');
+    else if (p.stun > 0) setAnim(p, 'down');
     else if (s.setPiece && s.taker === s.players.indexOf(p) && s.setPiece.kind === 'throwin') setAnim(p, 'throw');
     else setAnim(p, len(p.vx, p.vy) > 0.6 ? 'run' : 'stand');
   }
@@ -74,6 +96,7 @@ export function step(s, inputs = [], dt = DT) {
 function playStep(s, inputs, dt) {
   const b = s.ball;
   for (let t = 0; t < 2; t++) updateActive(s, t);
+  for (const p of s.players) p.want = false;
 
   const actions = [];
   for (let t = 0; t < 2; t++) {
@@ -85,6 +108,7 @@ function playStep(s, inputs, dt) {
   for (const a of actions) doAction(s, a);
 
   movePlayers(s, dt);
+  for (const p of s.players) energy(p, dt);
 
   if (b.owner >= 0) {
     const p = s.players[b.owner];
@@ -128,7 +152,11 @@ function humanControl(s, t, inp, dt, actions) {
   const ctl = s.ctl[t], i = s.active[t], p = s.players[i], b = s.ball;
   const passDown = inp.pass && !ctl.pass, shootDown = inp.shoot && !ctl.shoot, shootUp = !inp.shoot && ctl.shoot;
   ctl.pass = inp.pass; ctl.shoot = inp.shoot;
+  ctl.passT = inp.pass ? ctl.passT + dt : 0;
   const owner = b.owner === i;
+  const ownTeamBall = b.owner >= 0 && s.players[b.owner].team === t;
+  // pressing: hold PASS without the ball and a teammate presses the ball carrier too
+  s.press[t] = (!ownTeamBall && ctl.passT > 0.25) ? pressMate(s, t) : -1;
 
   if (owner) {
     s.aim[t] = chooseTarget(s, p, inp.mx, inp.my);
@@ -141,7 +169,7 @@ function humanControl(s, t, inp, dt, actions) {
     s.aim[t] = -1;
     ctl.charging = false; ctl.chargeT = 0;
     if (passDown) manualSwitch(s, t);
-    else if (shootDown && p.stun <= 0 && p.tackle <= 0) actions.push({ type: 'tackle', i });
+    else if (shootDown && p.stun <= 0 && p.tackle <= 0) actions.push({ type: 'tackle', i, slide: inp.sprint && canSprint(p) || p.sprint });
   }
   s.charge[t] = ctl.charging ? Math.min(1, ctl.chargeT / CHARGE_TIME) : 0;
 
@@ -156,9 +184,11 @@ function humanControl(s, t, inp, dt, actions) {
   if (q.stun > 0) { steer(q, 0, 0, dt); return; }
   if (q.tackle > 0) return;
   const m = Math.min(1, len(inp.mx, inp.my));
-  let sp = (b.owner === s.active[t]) ? DRIBBLE_SPEED : SPEED;
-  if (m > 0.95 && q.stam > 0) { sp = b.owner === s.active[t] ? DRIBBLE_SPEED * 1.18 : SPRINT; q.stam -= dt / STAMINA; }
-  else q.stam = Math.min(1, q.stam + dt / (STAMINA * 2.5));
+  const withBall = b.owner === s.active[t];
+  q.want = !!inp.sprint && m > 0.2;
+  let sp = withBall ? DRIBBLE_SPEED : SPEED;
+  if (q.want && canSprint(q)) sp = withBall ? DRIBBLE_SPEED * 1.2 : SPRINT;
+  else if (q.tired) sp *= 0.92;
   if (m < 0.01) steer(q, 0, 0, dt);
   else steer(q, inp.mx * sp, inp.my * sp, dt);
 }
@@ -174,19 +204,33 @@ function manualSwitch(s, t) {
   if (best >= 0) { s.active[t] = best; s.ctl[t].switchLock = 0.8; }
 }
 
+/** Nearest other outfield teammate to the ball: the one who presses with you. */
+function pressMate(s, t) {
+  let best = -1, bd = 1e9;
+  s.players.forEach((p, i) => {
+    if (p.team !== t || p.role === 'gk' || i === s.active[t]) return;
+    const d = Math.hypot(p.x - s.ball.x, p.y - s.ball.y);
+    if (d < bd) { bd = d; best = i; }
+  });
+  return best;
+}
+
 function doAction(s, a) {
   const p = s.players[a.i];
   if (a.type === 'tackle') {
-    if (p.stun > 0 || p.tackle > 0) return;
-    p.tackle = 0.32;
-    const sp = SPRINT * 1.15;
+    if (p.stun > 0 || p.tackle > 0 || p.cool > 0) return;
+    const slide = !!a.slide;
+    p.tackleKind = slide ? 'slide' : 'poke'; p.tried = false;
+    p.tackle = slide ? SLIDE_TIME : POKE_TIME;
     let hx = p.hx, hy = p.hy;
     const b = s.ball;
     const dx = b.x - p.x, dy = b.y - p.y, d = len(dx, dy);
-    if (d < 4 && d > 0.01) { hx = dx / d; hy = dy / d; }
+    if (d < (slide ? 5 : 2.5) && d > 0.01) { hx = dx / d; hy = dy / d; }
+    const sp = slide ? Math.max(len(p.vx, p.vy), SPEED) + 3 : Math.max(len(p.vx, p.vy) * 0.6, 2.5);
     p.vx = hx * sp; p.vy = hy * sp; p.hx = hx; p.hy = hy;
     if (Math.abs(hx) > 0.2) p.face = hx > 0 ? 1 : -1;
-    setAnim(p, 'down');
+    if (slide) p.stam = Math.max(0, p.stam - 0.08);
+    setAnim(p, slide ? 'slide' : 'poke');
     return;
   }
   if (s.ball.owner !== a.i) return;
@@ -251,16 +295,21 @@ function contest(s, dt) {
   for (const q of s.players) {
     if (q.team === o.team || q.stun > 0) continue;
     const d = Math.hypot(q.x - b.x, q.y - b.y);
-    if (q.tackle > 0 && d < 1.0) {
-      if (Math.random() < 0.55) {
+    const slide = q.tackleKind === 'slide';
+    if (q.tackle > 0 && d < (slide ? 1.15 : 1.25) && !q.tried) {
+      q.tried = true;
+      // from the front is easier than from behind; carriers who sprint are harder to stop
+      const front = (q.x - o.x) * o.hx + (q.y - o.y) * o.hy > 0 ? 0.1 : -0.15;
+      const chance = (slide ? 0.75 : 0.5) + front - (o.sprint ? 0.1 : 0);
+      if (Math.random() < chance) {
         b.owner = -1;
         b.vx = q.hx * 5 + (Math.random() - 0.5) * 3; b.vy = q.hy * 5 + (Math.random() - 0.5) * 3; b.vz = 0.5;
-        o.stun = 0.7; setAnim(o, 'down');
+        o.stun = slide ? 0.8 : 0.35; if (slide) setAnim(o, 'down');
         q.cool = 0.15; s.lastTouch = q.team; s.passTo = -1;
         s.events.push({ type: 'tackle', power: 1 });
         return;
       }
-      q.tackle = 0; q.stun = 0.5; // missed
+      if (slide) { q.stun = 0.5; } // a missed slide leaves you on the floor
     } else if (d < 0.7 && q.tackle <= 0 && Math.random() < dt * (s.humans[q.team] ? 0.9 : 0.45)) {
       b.owner = -1;
       b.vx = (b.x - o.x) * 3 + q.vx * 0.6; b.vy = (b.y - o.y) * 3 + q.vy * 0.6;
@@ -414,7 +463,7 @@ function kickoff(s, team, silent) {
   s.players.forEach(p => {
     const f = FORMATION[p.slot];
     p.x = s.dir[p.team] === 1 ? f.x : PL - f.x; p.y = f.y;
-    p.vx = p.vy = 0; p.stun = p.cool = p.tackle = 0; p.lockAnim = 0; p.stam = 1;
+    p.vx = p.vy = 0; p.stun = p.cool = p.tackle = 0; p.lockAnim = 0; p.stam = Math.min(1, p.stam + 0.3); p.tired = false; p.sprint = false;
     p.face = s.dir[p.team]; p.hx = s.dir[p.team]; p.hy = 0;
     setAnim(p, 'stand');
   });
@@ -428,7 +477,7 @@ function kickoff(s, team, silent) {
   s.taker = taker;
   s.active = [3, 8]; s.active[team] = taker;
   s.passTo = -1; s.lastTouch = team; s.lastKicker = taker;
-  s.aim = [-1, -1]; s.charge = [0, 0];
+  s.aim = [-1, -1]; s.charge = [0, 0]; s.press = [-1, -1];
   for (const c of s.ctl) { c.pass = true; c.shoot = true; c.charging = false; c.chargeT = 0; }
   if (!silent) s.events.push({ type: 'whistle', kind: 'start' });
 }
@@ -456,7 +505,7 @@ function startSetPiece(s, kind, team, x, y) {
   s.setPiece = { team, kind, x, y };
   s.taker = taker; s.passTo = -1;
   if (p.role !== 'gk') s.active[team] = taker;
-  s.aim = [-1, -1]; s.charge = [0, 0];
+  s.aim = [-1, -1]; s.charge = [0, 0]; s.press = [-1, -1];
   for (const c of s.ctl) { c.pass = true; c.shoot = true; c.charging = false; c.chargeT = 0; }
 }
 

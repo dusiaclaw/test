@@ -1,6 +1,6 @@
 // Computer control for every player not driven by a human.
 // AI never kicks the ball directly: it returns actions that match.js executes.
-import { PL, PD, MID_Y, FORMATION, GOAL_Y0, GOAL_Y1, DRIBBLE_SPEED, SPEED, DIFFICULTY } from './constants.js';
+import { PL, PD, MID_Y, FORMATION, GOAL_Y0, GOAL_Y1, DRIBBLE_SPEED, SPEED, SPRINT, DIFFICULTY, TIRED_LOW } from './constants.js';
 import { steer, seek, dist, clamp, len, predictBall } from './physics.js';
 
 export const diffOf = (s, t) => DIFFICULTY[s.humans[t] ? 'human' : s.difficulty] || DIFFICULTY.normal;
@@ -104,12 +104,30 @@ export function aiTeam(s, t, dt, skip) {
   const setPiece = s.phase !== 'play';
   const human = s.humans[t];
 
+  // CPU pressing: a second player hunts the ball carrier (more often on higher difficulty)
+  if (!human) {
+    let pr = -1;
+    if (opp && df.press > 0) {
+      const o = s.players[owner];
+      const inOurHalf = (s.dir[t] === 1 ? o.x < PL / 2 : o.x > PL / 2);
+      if (df.press >= 2 || inOurHalf) {
+        let bd = 1e9;
+        s.players.forEach((q, i) => {
+          if (q.team !== t || q.role === 'gk' || i === s.active[t]) return;
+          const d = dist(q, o); if (d < bd) { bd = d; pr = i; }
+        });
+        if (bd > 18) pr = -1;
+      }
+    }
+    s.press[t] = pr;
+  }
+
   // CPU marker: second nearest outfield player marks the most dangerous opponent
   let marker = -1;
   if (!own && !human) {
     let d1 = 1e9;
     s.players.forEach((q, i) => {
-      if (q.team === t && q.role !== 'gk' && i !== s.active[t]) {
+      if (q.team === t && q.role !== 'gk' && i !== s.active[t] && i !== s.press[t]) {
         const d = dist(q, b); if (d < d1) { d1 = d; marker = i; }
       }
     });
@@ -121,7 +139,10 @@ export function aiTeam(s, t, dt, skip) {
     if (s.phase === 'kickoff') { steer(p, 0, 0, dt); return; }
     if (p.stun > 0) { steer(p, 0, 0, dt); return; }
     if (p.tackle > 0) return; // keep lunge velocity
-    const speed = SPEED * df.speed;
+    const fresh = !p.tired && p.stam > TIRED_LOW;
+    // sprint when it matters and energy allows (CPU keeps a reserve)
+    const run = want => { if (want && fresh && (human || p.stam > 0.2)) { p.want = true; return SPRINT * df.speed; } return SPEED * df.speed * (p.tired ? 0.92 : 1); };
+    const speed = SPEED * df.speed * (p.tired ? 0.92 : 1);
     let dv;
 
     if (p.role === 'gk') { dv = keeper(s, p, i, dt, actions); }
@@ -129,15 +150,19 @@ export function aiTeam(s, t, dt, skip) {
     else if (!setPiece && s.passTo === i && owner < 0) {
       const tt = dist(p, b) / 7;
       const q = predictBall(b, tt);
-      dv = seek(p, q.x, q.y, speed);
+      dv = seek(p, q.x, q.y, run(dist(p, q) > 6));
     }
-    else if (!setPiece && !own && i === s.active[t] && !human) {
-      // chase / press
+    else if (!setPiece && !own && ((i === s.active[t] && !human) || i === s.press[t])) {
+      // chase / press the ball (the human team's pressing teammate also lands here)
       let tx, ty;
+      const d = dist(p, b);
       if (opp) { const o = s.players[owner]; tx = o.x + o.vx * 0.25; ty = o.y + o.vy * 0.25; }
-      else { const q = predictBall(b, dist(p, b) / 7); tx = q.x; ty = q.y; }
-      dv = seek(p, tx, ty, speed);
-      if (opp && dist(p, b) < 1.3 && p.cool <= 0 && Math.random() < dt * 0.25 / df.react) actions.push({ type: 'tackle', i });
+      else { const q = predictBall(b, d / 7); tx = q.x; ty = q.y; }
+      dv = seek(p, tx, ty, run(d > 4 && (opp || d < 15)));
+      if (opp && p.cool <= 0) {
+        if (d < 1.2 && Math.random() < dt * 0.25 / df.react) actions.push({ type: 'tackle', i, slide: false });
+        else if (d > 1.6 && d < 3.2 && p.sprint && Math.random() < dt * df.slide * 0.8) actions.push({ type: 'tackle', i, slide: true });
+      }
     }
     else if (!setPiece && i === marker && opp) {
       // mark: stand between the carrier and our goal
@@ -213,7 +238,7 @@ function carrier(s, p, i, dt, df, actions) {
   if (s.ai[t].think <= 0 && p.cool <= 0) {
     s.ai[t].think = df.react * (0.6 + Math.random() * 0.6);
     const angleOk = Math.abs(p.y - MID_Y) < Math.max(8, dGoal * 0.8);
-    if (dGoal < df.shootRange && angleOk && Math.random() < 0.85 - 0.5 * dGoal / df.shootRange) {
+    if (dGoal < df.shootRange && angleOk && Math.random() < 0.95 - 0.45 * dGoal / df.shootRange) {
       const gk = s.players[(1 - t) * 5];
       const side = gk.y > MID_Y ? -1 : 1;
       const aimY = MID_Y + side * (1.4 + Math.random() * 1.3) + (Math.random() - 0.5) * df.aim;
@@ -240,7 +265,9 @@ function carrier(s, p, i, dt, df, actions) {
   }
   // stay on the pitch
   if (p.y < 3) dy = Math.abs(dy) + 0.3; if (p.y > PD - 3) dy = -Math.abs(dy) - 0.3;
-  const sp = DRIBBLE_SPEED * df.speed;
+  const open = nearest > 5;
+  if (open && !p.tired && p.stam > 0.3 && dGoal > 12) p.want = true;
+  const sp = DRIBBLE_SPEED * df.speed * (p.want ? 1.2 : 1);
   return [dx * sp, dy * sp];
 }
 

@@ -12,10 +12,13 @@ export const DT = 1 / 60;
 
 export const PLAYER_R = 0.5;
 export const SPEED = 6.0;
-export const SPRINT = 7.8;
+export const SPRINT = 8.0;
 export const DRIBBLE_SPEED = 5.8;
 export const ACCEL = 30;
-export const STAMINA = 2.2;        // seconds of sprint
+export const STAMINA = 4;          // seconds of sprint from full energy
+export const TIRED_LOW = 0.05, TIRED_OK = 0.25;
+export const REGEN_JOG = 0.05, REGEN_WALK = 0.16; // energy per second
+export const POKE_TIME = 0.25, SLIDE_TIME = 0.45;
 
 export const GRAVITY = 9.81;
 export const BALL_R = 0.11;
@@ -45,8 +48,8 @@ export const FORMATION = [
 ];
 
 export const DIFFICULTY = {
-  easy: { speed: 0.82, react: 0.45, save: 0.5, shootRange: 22, aim: 2.2 },
-  normal: { speed: 0.93, react: 0.28, save: 0.6, shootRange: 26, aim: 1.4 },
-  hard: { speed: 1.0, react: 0.15, save: 0.72, shootRange: 28, aim: 0.8 },
-  human: { speed: 1.0, react: 0.2, save: 0.62, shootRange: 26, aim: 1.2 },
+  easy: { press: 0, slide: 0.1, speed: 0.82, react: 0.45, save: 0.5, shootRange: 24, aim: 2.2 },
+  normal: { press: 1, slide: 0.3, speed: 0.93, react: 0.28, save: 0.6, shootRange: 28, aim: 1.4 },
+  hard: { press: 2, slide: 0.5, speed: 1.0, react: 0.15, save: 0.72, shootRange: 30, aim: 0.8 },
+  human: { press: 0, slide: 0, speed: 1.0, react: 0.2, save: 0.62, shootRange: 26, aim: 1.2 },
 };

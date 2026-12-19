@@ -28,7 +28,7 @@ let charge = 0;
   const r = c.read();
   charge = r.shoot ? Math.min(1, charge + 0.02) : 0;
   c.setCharge(charge);
-  out.textContent = `mx ${r.mx.toFixed(2)} my ${r.my.toFixed(2)} pass ${+r.pass} shoot ${+r.shoot}`;
+  out.textContent = `mx ${r.mx.toFixed(2)} my ${r.my.toFixed(2)} pass ${+r.pass} shoot ${+r.shoot} sprint ${+r.sprint}`;
   requestAnimationFrame(loop);
 })();
 const panel = document.getElementById('panel');
@@ -42,4 +42,8 @@ panel.appendChild(m);
 const l = document.createElement('label'); l.textContent = 'crowd ';
 const s = document.createElement('input'); s.type = 'range'; s.min = 0; s.max = 1; s.step = 0.01; s.value = 0;
 s.oninput = () => { a.unlock(); a.setCrowd(+s.value); }; l.appendChild(s); panel.appendChild(l);
+const le = document.createElement('label'); le.textContent = 'energy ';
+const se = document.createElement('input'); se.type = 'range'; se.min = 0; se.max = 1; se.step = 0.01; se.value = 1;
+se.oninput = () => c.setEnergy(+se.value); le.appendChild(se); panel.appendChild(le);
+c.setEnergy(1);
 </script></body></html>

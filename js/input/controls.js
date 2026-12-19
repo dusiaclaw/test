@@ -17,6 +17,7 @@ const CSS = `
 .ndc-btn.down{opacity:1;transform:scale(.92);filter:brightness(1.25)}
 .ndc-shoot{background:rgba(232,66,58,.78)}
 .ndc-pass{background:rgba(47,107,255,.78)}
+.ndc-sprint{background:rgba(255,210,63,.85);color:#1a1a1a;text-shadow:none}
 .ndc-ring{position:absolute;left:-12px;top:-12px;width:calc(100% + 24px);height:calc(100% + 24px);pointer-events:none;
   transform:rotate(-90deg);overflow:visible}
 .ndc-ring circle{fill:none;stroke:#ffd23f;stroke-width:7;stroke-linecap:butt}
@@ -39,23 +40,32 @@ export function createControls(container) {
   base.appendChild(knob);
   const shootEl = document.createElement('div'); shootEl.className = 'ndc-btn ndc-shoot';
   const passEl = document.createElement('div'); passEl.className = 'ndc-btn ndc-pass';
+  const sprintEl = document.createElement('div'); sprintEl.className = 'ndc-btn ndc-sprint';
   const shootLbl = document.createElement('span'); shootLbl.className = 'ndc-lbl'; shootLbl.textContent = 'SHOOT';
   const passLbl = document.createElement('span'); passLbl.className = 'ndc-lbl'; passLbl.textContent = 'PASS';
+  const sprintLbl = document.createElement('span'); sprintLbl.className = 'ndc-lbl'; sprintLbl.textContent = 'SPRINT';
   const NS = 'http://www.w3.org/2000/svg';
+  const CIRC_LEN = 2 * Math.PI * 46;
   const ring = document.createElementNS(NS, 'svg'); ring.setAttribute('class', 'ndc-ring');
   ring.setAttribute('viewBox', '0 0 100 100'); ring.setAttribute('preserveAspectRatio', 'none');
   const circ = document.createElementNS(NS, 'circle');
   circ.setAttribute('cx', 50); circ.setAttribute('cy', 50); circ.setAttribute('r', 46);
-  const CIRC_LEN = 2 * Math.PI * 46;
   circ.setAttribute('stroke-dasharray', `0 ${CIRC_LEN}`);
   ring.appendChild(circ);
-  shootEl.append(ring, shootLbl); passEl.appendChild(passLbl);
-  root.append(zone, base, shootEl, passEl);
+  const eRing = document.createElementNS(NS, 'svg'); eRing.setAttribute('class', 'ndc-ring');
+  eRing.setAttribute('viewBox', '0 0 100 100'); eRing.setAttribute('preserveAspectRatio', 'none');
+  const eCirc = document.createElementNS(NS, 'circle');
+  eCirc.setAttribute('cx', 50); eCirc.setAttribute('cy', 50); eCirc.setAttribute('r', 46);
+  eCirc.setAttribute('stroke-dasharray', `${CIRC_LEN} ${CIRC_LEN}`);
+  eCirc.style.stroke = '#4be37a';
+  eRing.appendChild(eCirc);
+  shootEl.append(ring, shootLbl); passEl.appendChild(passLbl); sprintEl.append(eRing, sprintLbl);
+  root.append(zone, base, shootEl, passEl, sprintEl);
   container.appendChild(root);
 
-  const st = { stick: { x: 0, y: 0 }, touchPass: false, touchShoot: false, keys: new Set(), visible: true };
+  const st = { stick: { x: 0, y: 0 }, touchPass: false, touchShoot: false, touchSprint: false, keys: new Set(), visible: true };
   let stickPtr = null, cx = 0, cy = 0, radius = 44, defX = 0, defY = 0;
-  const btnPtrs = new Map(); // pointerId -> 'pass'|'shoot'
+  const btnPtrs = new Map(); // pointerId -> 'pass'|'shoot'|'sprint'
 
   function layout() {
     const r = container.getBoundingClientRect();
@@ -66,16 +76,21 @@ export function createControls(container) {
     const ks = radius * 1.0;
     knob.style.width = knob.style.height = ks + 'px';
     knob.style.marginLeft = knob.style.marginTop = -ks / 2 + 'px';
-    const shootD = Math.round(H * 0.22), passD = Math.round(H * 0.18);
+    const shootD = Math.round(H * 0.22), passD = Math.round(H * 0.18), sprintD = Math.round(H * 0.16);
     const fs = Math.max(9, Math.round(shootD * 0.17));
     const sa = 'env(safe-area-inset-';
     shootEl.style.width = shootEl.style.height = shootD + 'px';
     passEl.style.width = passEl.style.height = passD + 'px';
+    sprintEl.style.width = sprintEl.style.height = sprintD + 'px';
     shootEl.style.fontSize = fs + 'px'; passEl.style.fontSize = Math.round(fs * 0.9) + 'px';
+    sprintEl.style.fontSize = Math.max(8, Math.round(sprintD * 0.14)) + 'px';
     shootEl.style.right = `calc(${sa}right) + ${Math.round(H * 0.05)}px)`;
     shootEl.style.bottom = `calc(${sa}bottom) + ${Math.round(H * 0.07)}px)`;
     passEl.style.right = `calc(${sa}right) + ${Math.round(H * 0.05 + shootD + H * 0.03)}px)`;
     passEl.style.bottom = `calc(${sa}bottom) + ${Math.round(H * 0.07)}px)`;
+    // SPRINT: above-left of PASS, between PASS and the screen centre
+    sprintEl.style.right = `calc(${sa}right) + ${Math.round(H * 0.05 + shootD + H * 0.03 + passD * 0.9)}px)`;
+    sprintEl.style.bottom = `calc(${sa}bottom) + ${Math.round(H * 0.07 + passD + H * 0.03)}px)`;
     defX = Math.max(bs / 2 + 20, W * 0.12); defY = H - Math.max(bs / 2 + 16, H * 0.3);
     if (stickPtr === null) placeBase(defX, defY, false);
   }
@@ -137,16 +152,18 @@ export function createControls(container) {
   }
   function refreshBtns() {
     const v = [...btnPtrs.values()];
-    st.touchPass = v.includes('pass'); st.touchShoot = v.includes('shoot');
+    st.touchPass = v.includes('pass'); st.touchShoot = v.includes('shoot'); st.touchSprint = v.includes('sprint');
     renderBtns();
   }
   function keyPass() { return st.keys.has('x') || st.keys.has('j'); }
   function keyShoot() { return st.keys.has('z') || st.keys.has('k') || st.keys.has(' '); }
+  function keySprint() { return st.keys.has('shift') || st.keys.has('l'); }
   function renderBtns() {
     passEl.classList.toggle('down', st.touchPass || keyPass());
     shootEl.classList.toggle('down', st.touchShoot || keyShoot());
+    sprintEl.classList.toggle('down', st.touchSprint || keySprint());
   }
-  wireBtn(shootEl, 'shoot'); wireBtn(passEl, 'pass');
+  wireBtn(shootEl, 'shoot'); wireBtn(passEl, 'pass'); wireBtn(sprintEl, 'sprint');
 
   for (const t of ['contextmenu', 'selectstart', 'dragstart', 'gesturestart'])
     root.addEventListener(t, e => e.preventDefault());
@@ -154,7 +171,7 @@ export function createControls(container) {
   root.addEventListener('dblclick', e => e.preventDefault());
 
   const KEYMAP = { arrowleft: 'left', a: 'left', arrowright: 'right', d: 'right', arrowup: 'up', w: 'up',
-    arrowdown: 'down', s: 'down', x: 'x', j: 'j', z: 'z', k: 'k', ' ': ' ' };
+    arrowdown: 'down', s: 'down', x: 'x', j: 'j', z: 'z', k: 'k', ' ': ' ', shift: 'shift', l: 'l' };
   function onKey(down) {
     return e => {
       const k = KEYMAP[(e.key || '').toLowerCase()];
@@ -192,7 +209,7 @@ export function createControls(container) {
     const kx = (k.has('right') ? 1 : 0) - (k.has('left') ? 1 : 0);
     const ky = (k.has('down') ? 1 : 0) - (k.has('up') ? 1 : 0);
     if (kx || ky) { const n = Math.hypot(kx, ky); mx = kx / n; my = ky / n; }
-    return { mx, my, pass: st.touchPass || keyPass(), shoot: st.touchShoot || keyShoot() };
+    return { mx, my, pass: st.touchPass || keyPass(), shoot: st.touchShoot || keyShoot(), sprint: st.touchSprint || keySprint() };
   }
   return {
     read,
@@ -200,9 +217,16 @@ export function createControls(container) {
       v = Math.max(0, Math.min(1, +v || 0));
       circ.setAttribute('stroke-dasharray', `${(v * CIRC_LEN).toFixed(1)} ${CIRC_LEN.toFixed(1)}`);
     },
+    setEnergy(v) {
+      v = Math.max(0, Math.min(1, +v || 0));
+      eCirc.setAttribute('stroke-dasharray', `${(v * CIRC_LEN).toFixed(1)} ${CIRC_LEN.toFixed(1)}`);
+      eCirc.style.stroke = v > 0.5 ? '#4be37a' : v > 0.25 ? '#ffd23f' : '#e8423a';
+      sprintEl.style.opacity = v < 0.05 ? '0.5' : '';
+    },
     setLabels(l = {}) {
       if (l.pass != null) passLbl.textContent = l.pass;
       if (l.shoot != null) shootLbl.textContent = l.shoot;
+      if (l.sprint != null) sprintLbl.textContent = l.sprint;
     },
     show(b) {
       root.style.display = b ? '' : 'none'; st.visible = !!b;

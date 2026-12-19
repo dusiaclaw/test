@@ -11,7 +11,7 @@ const FALLBACK_KITS = [
 const KITS = Array.isArray(IMPORTED_KITS) && IMPORTED_KITS.length ? IMPORTED_KITS : FALLBACK_KITS;
 
 const CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const VERSION = 'v1.0.0';
+const VERSION = 'v1.1.0';
 
 function el(tag, cls, text, attrs) {
   const e = document.createElement(tag);
@@ -310,9 +310,10 @@ export function createUI(root, handlers) {
     const a = el('ul'), b = el('ul');
     const li = (ul, bold, txt) => { const x = el('li'); x.append(el('b', null, bold), document.createTextNode(' ' + txt)); ul.appendChild(x); };
     li(a, 'MOVE', 'with the joystick (left thumb).');
-    li(a, 'PASS', 'tap to pass. Without the ball it switches player.');
+    li(a, 'PASS', 'tap to pass. Without the ball: tap to switch player, hold to send a teammate to press.');
     li(a, 'SHOOT', 'hold to charge, release to fire. Hold long for a chip.');
-    li(a, 'NO BALL', 'SHOOT tackles the opponent.');
+    li(a, 'SPRINT', 'hold to run faster. It uses energy (the ring and bar); rest to refill.');
+    li(a, 'TACKLE', 'SHOOT without the ball. While sprinting it becomes a slide: strong, but a miss puts you on the floor.');
     li(b, 'SET PIECES', 'PASS is a short ball, SHOOT is long.');
     li(b, 'HOST', 'tap Host match and share the 4-letter code.');
     li(b, 'JOIN', 'tap Join match and type the code.');

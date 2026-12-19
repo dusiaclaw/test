@@ -1,4 +1,4 @@
-# Calcetto Bello 1.0.0
+# Calcetto Bello 1.1.0
 
 Retro pixel-art 5-a-side football for two phones. "Calcetto" is Italian for 5-a-side football.
 
@@ -35,10 +35,12 @@ Play at: https://<your-github-username>.github.io/calcetto-bello/
 
 | Control | Action |
 | --- | --- |
-| Joystick (left thumb) | Move. Push fully to sprint. |
+| Joystick (left thumb) | Move. |
+| SPRINT (hold) | Run faster. Uses energy, shown as a ring on the button and a bar in the HUD; it refills when you slow down. An empty bar leaves you tired for a moment. |
 | PASS (tap) | With the ball: pass to the teammate the stick points at. Without the ball: switch player. |
+| PRESS (hold PASS without the ball) | A teammate presses the ball carrier with you. |
 | SHOOT (hold, then release) | With the ball: a short hold gives a low drive, a full hold gives a chip. |
-| SHOOT (without the ball) | Tackle the opponent. |
+| TACKLE (SHOOT without the ball) | Standing poke tackle. While sprinting: slide tackle, stronger but a miss leaves you on the ground. |
 | Set pieces: PASS / SHOOT | PASS is a short ball, SHOOT is a long ball. |
 
 Keyboard:
@@ -47,7 +49,8 @@ Keyboard:
 | --- | --- |
 | Arrow keys or WASD | Move |
 | X or J | Pass |
-| Z, K or Space | Shoot |
+| Z, K or Space | Shoot / tackle |
+| Shift or L | Sprint |
 | P or Esc | Pause |
 
 ## Connection tips
