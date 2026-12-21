@@ -48,10 +48,12 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
     private TextView status;
     private LinearLayout deviceList;
     private EditText input;
-    private ToggleButton ctrl, alt, shift, win;
+    private ToggleButton ctrl, alt, shift, win, live;
 
     private String lastText = "";
     private boolean ignoreChanges;
+    /** Live: every change is typed at once. Otherwise text is sent with the Send buttons. */
+    private boolean liveMode;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -239,6 +241,10 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
         public void afterTextChanged(Editable s) {
             if (ignoreChanges) return;
             String now = s.toString();
+            if (!liveMode) {
+                lastText = now;
+                return;
+            }
             int common = 0;
             int max = Math.min(now.length(), lastText.length());
             while (common < max && now.charAt(common) == lastText.charAt(common)) common++;
@@ -254,6 +260,36 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
             if (now.endsWith("\n") || now.length() > MAX_BUFFER) clearBuffer();
         }
     };
+
+    /** Write mode: types the whole box on the PC, then empties it. */
+    private void sendAll(boolean pressEnter) {
+        if (!ready()) return;
+        typeText(input.getText());
+        if (pressEnter) keyboard.press(KeyMap.KEY_ENTER, (byte) 0);
+        clearBuffer();
+    }
+
+    private void setLiveMode(boolean on) {
+        liveMode = on;
+        ignoreChanges = true;
+        input.setText("");
+        lastText = "";
+        ignoreChanges = false;
+        int type = InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
+        if (on) {
+            // No autocorrect in live mode: corrections would retype whole words.
+            type |= InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS;
+            input.setHint("Live: everything you type goes to the PC right away.");
+        } else {
+            type |= InputType.TYPE_TEXT_FLAG_AUTO_CORRECT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES;
+            input.setHint("Write your text here, then tap Send.");
+        }
+        input.setInputType(type);
+        input.setTypeface(Typeface.MONOSPACE);
+        if (sendRow != null) sendRow.setVisibility(on ? View.GONE : View.VISIBLE);
+    }
+
+    private LinearLayout sendRow;
 
     private void clearBuffer() {
         input.post(() -> {
@@ -323,25 +359,20 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
         input = new EditText(this) {
             @Override
             protected void onSelectionChanged(int selStart, int selEnd) {
-                // Keep the cursor at the end so the text diff matches what the PC has.
-                if (getText() == null) { super.onSelectionChanged(selStart, selEnd); return; }
+                // Live mode: keep the cursor at the end so the text diff matches what the PC has.
+                if (!liveMode || getText() == null) { super.onSelectionChanged(selStart, selEnd); return; }
                 int len = length();
                 if (selStart != len || selEnd != len) setSelection(len);
                 else super.onSelectionChanged(selStart, selEnd);
             }
         };
-        input.setHint("Tap here and type. Text goes to the PC.");
-        input.setInputType(InputType.TYPE_CLASS_TEXT
-                | InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-                | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         input.setMinLines(3);
         input.setGravity(Gravity.TOP | Gravity.START);
         input.setTypeface(Typeface.MONOSPACE);
         input.addTextChangedListener(watcher);
         input.setOnKeyListener((v, keyCode, event) -> {
             // Backspace on an empty box: the phone keyboard sends a key event instead.
-            if (event.getAction() == KeyEvent.ACTION_DOWN
+            if (liveMode && event.getAction() == KeyEvent.ACTION_DOWN
                     && keyCode == KeyEvent.KEYCODE_DEL && input.length() == 0) {
                 sendKey(KeyMap.KEY_BACKSPACE);
                 return true;
@@ -350,6 +381,16 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
         });
         root.addView(input, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        sendRow = row(
+                button("Send", v -> sendAll(false)),
+                button("Send + Enter", v -> sendAll(true)));
+        root.addView(sendRow);
+
+        live = toggle("Live typing");
+        live.setOnCheckedChangeListener((b, on) -> setLiveMode(on));
+        root.addView(row(live));
+        setLiveMode(false);
 
         ctrl = toggle("Ctrl");
         alt = toggle("Alt");
@@ -379,7 +420,7 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
                 button("Ctrl+Alt+Del", v -> sendKey(KeyMap.KEY_DELETE, KeyMap.MOD_CTRL | KeyMap.MOD_ALT))));
 
         TextView note = new TextView(this);
-        note.setText("Uses the US keyboard layout. Ctrl/Alt/Shift/Win apply to the next key.");
+        note.setText("Uses the US keyboard layout. Ctrl/Alt/Shift/Win apply to the next key. Special-key buttons work at once in both modes.");
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         note.setPadding(0, dp(8), 0, 0);
         root.addView(note);

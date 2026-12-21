@@ -27,8 +27,11 @@ Next time, just open the app and tap **Connect to (your PC)**.
 
 ## Using it
 
-- Whatever you type in the box is typed on the PC. Enter, Backspace,
-  Esc, Tab, Delete, arrows, Home and End have their own buttons.
+- **Write mode (default):** write and edit your text in the box (autocorrect
+  works), then tap **Send**, or **Send + Enter** to also press Enter on the PC.
+- **Live typing:** turn on the toggle to send each key as you type it.
+- Enter, Backspace, Esc, Tab, Delete, arrows, Home and End have their own
+  buttons, which work at once in both modes.
 - **Ctrl / Alt / Shift / Win** stick until the next key: tap Ctrl, then
   type `c` for Ctrl+C.
 - **Start menu** presses the Windows key; **Ctrl+Alt+Del** is for the

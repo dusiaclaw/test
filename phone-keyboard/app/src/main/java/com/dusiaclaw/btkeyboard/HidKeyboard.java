@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothHidDevice;
+import android.bluetooth.BluetoothHidDeviceAppQosSettings;
 import android.bluetooth.BluetoothHidDeviceAppSdpSettings;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
@@ -11,7 +12,9 @@ import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
 
+import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
  * Registers the phone as a Bluetooth HID keyboard and sends key presses
@@ -26,8 +29,9 @@ final class HidKeyboard {
     }
 
     private static final int REPORT_ID = 1;
-    /** Pause between reports, so the computer sees every key press. */
-    private static final long KEY_DELAY_MS = 8;
+    /** How long to wait before retrying when the Bluetooth stack is busy. */
+    private static final long RETRY_DELAY_MS = 3;
+    private static final int MAX_RETRIES = 20;
 
     /** Standard boot keyboard report: modifiers, reserved, 6 keys. */
     private static final byte[] DESCRIPTOR = {
@@ -76,6 +80,10 @@ final class HidKeyboard {
     private BluetoothHidDevice hid;
     private volatile BluetoothDevice host;
     private boolean registered;
+
+    /** Key presses waiting to be sent, as {key, modifiers} pairs. */
+    private final ConcurrentLinkedQueue<byte[]> pending = new ConcurrentLinkedQueue<>();
+    private final AtomicBoolean drainScheduled = new AtomicBoolean();
 
     HidKeyboard(Context context, BluetoothAdapter adapter, Listener listener) {
         this.context = context.getApplicationContext();
@@ -128,10 +136,35 @@ final class HidKeyboard {
 
     /** Presses and releases one key with the given modifiers. */
     void press(byte key, byte modifiers) {
-        sender.post(() -> {
-            send(key, modifiers);
-            send((byte) 0, (byte) 0);
-        });
+        pending.add(new byte[]{key, modifiers});
+        if (drainScheduled.compareAndSet(false, true)) sender.post(this::drain);
+    }
+
+    /**
+     * Sends all queued key presses. Consecutive different keys go straight
+     * from one key to the next (the PC sees the first released and the next
+     * pressed in one report), so a burst of text needs about one report per
+     * character instead of two. A release is only sent between repeats of
+     * the same key, when modifiers change, and at the end.
+     */
+    private void drain() {
+        drainScheduled.set(false);
+        byte lastKey = 0;
+        byte lastMods = 0;
+        boolean down = false;
+        byte[] next;
+        while ((next = pending.poll()) != null) {
+            byte key = next[0];
+            byte mods = next[1];
+            if (down && (key == lastKey || mods != lastMods || key == 0 || lastKey == 0)) {
+                send((byte) 0, (byte) 0);
+            }
+            send(key, mods);
+            down = true;
+            lastKey = key;
+            lastMods = mods;
+        }
+        if (down) send((byte) 0, (byte) 0);
     }
 
     /** Presses and releases only modifier keys, e.g. the Windows key alone. */
@@ -146,11 +179,14 @@ final class HidKeyboard {
         byte[] report = new byte[8];
         report[0] = modifiers;
         report[2] = key;
-        h.sendReport(d, REPORT_ID, report);
-        try {
-            Thread.sleep(KEY_DELAY_MS);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+        for (int attempt = 0; attempt < MAX_RETRIES; attempt++) {
+            if (h.sendReport(d, REPORT_ID, report)) return;
+            try {
+                Thread.sleep(RETRY_DELAY_MS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return;
+            }
         }
     }
 
@@ -173,8 +209,16 @@ final class HidKeyboard {
                     "Phone Keyboard",
                     BluetoothHidDevice.SUBCLASS1_KEYBOARD,
                     DESCRIPTOR);
+            // Ask for a low-latency link (values in microseconds).
+            BluetoothHidDeviceAppQosSettings qos = new BluetoothHidDeviceAppQosSettings(
+                    BluetoothHidDeviceAppQosSettings.SERVICE_BEST_EFFORT,
+                    800,    // token rate
+                    9,      // token bucket size
+                    0,      // peak bandwidth
+                    11250,  // latency
+                    BluetoothHidDeviceAppQosSettings.MAX); // delay variation
             Executor executor = main::post;
-            boolean ok = hid.registerApp(sdp, null, null, executor, callback);
+            boolean ok = hid.registerApp(sdp, null, qos, executor, callback);
             if (!ok) {
                 listener.onStatus("Could not register as a keyboard. "
                         + "Another keyboard or mouse app may be using Bluetooth: close it and reopen this app.");
