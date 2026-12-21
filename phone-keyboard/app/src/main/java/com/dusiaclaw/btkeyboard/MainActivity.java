@@ -46,6 +46,15 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
     private HidKeyboard keyboard;
 
     private TextView status;
+    private TextView diag;
+    private final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable diagTick = new Runnable() {
+        @Override
+        public void run() {
+            if (keyboard != null) diag.setText(keyboard.diagnostics());
+            ui.postDelayed(this, 500);
+        }
+    };
     private LinearLayout deviceList;
     private EditText input;
     private ToggleButton ctrl, alt, shift, win, live;
@@ -85,11 +94,13 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
             registerReceiver(bluetoothReceiver, filter);
         }
         refreshDevices();
+        ui.post(diagTick);
     }
 
     @Override
     protected void onPause() {
         super.onPause();
+        ui.removeCallbacks(diagTick);
         unregisterReceiver(bluetoothReceiver);
     }
 
@@ -424,6 +435,12 @@ public class MainActivity extends Activity implements HidKeyboard.Listener {
         note.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
         note.setPadding(0, dp(8), 0, 0);
         root.addView(note);
+
+        diag = new TextView(this);
+        diag.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        diag.setTypeface(Typeface.MONOSPACE);
+        diag.setPadding(0, dp(6), 0, 0);
+        root.addView(diag);
 
         ScrollView scroll = new ScrollView(this);
         scroll.addView(root);

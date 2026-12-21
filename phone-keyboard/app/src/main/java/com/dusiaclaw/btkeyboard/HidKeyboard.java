@@ -4,7 +4,6 @@ import android.annotation.SuppressLint;
 import android.bluetooth.BluetoothAdapter;
 import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothHidDevice;
-import android.bluetooth.BluetoothHidDeviceAppQosSettings;
 import android.bluetooth.BluetoothHidDeviceAppSdpSettings;
 import android.bluetooth.BluetoothProfile;
 import android.content.Context;
@@ -15,6 +14,7 @@ import android.os.Looper;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 
 /**
  * Registers the phone as a Bluetooth HID keyboard and sends key presses
@@ -30,8 +30,9 @@ final class HidKeyboard {
 
     private static final int REPORT_ID = 1;
     /** How long to wait before retrying when the Bluetooth stack is busy. */
-    private static final long RETRY_DELAY_MS = 3;
-    private static final int MAX_RETRIES = 20;
+    private static final long RETRY_DELAY_MS = 5;
+    /** Give up on a report only after this long (or when disconnected). */
+    private static final long GIVE_UP_MS = 3000;
 
     /** Standard boot keyboard report: modifiers, reserved, 6 keys. */
     private static final byte[] DESCRIPTOR = {
@@ -84,6 +85,13 @@ final class HidKeyboard {
     /** Key presses waiting to be sent, as {key, modifiers} pairs. */
     private final ConcurrentLinkedQueue<byte[]> pending = new ConcurrentLinkedQueue<>();
     private final AtomicBoolean drainScheduled = new AtomicBoolean();
+
+    // Diagnostics, shown in the app.
+    private final AtomicLong reportsSent = new AtomicLong();
+    private final AtomicLong busyRetries = new AtomicLong();
+    private final AtomicLong reportsDropped = new AtomicLong();
+    private final AtomicLong sendNanos = new AtomicLong();
+    private volatile String protocolMode = "report (default)";
 
     HidKeyboard(Context context, BluetoothAdapter adapter, Listener listener) {
         this.context = context.getApplicationContext();
@@ -141,30 +149,33 @@ final class HidKeyboard {
     }
 
     /**
-     * Sends all queued key presses. Consecutive different keys go straight
-     * from one key to the next (the PC sees the first released and the next
-     * pressed in one report), so a burst of text needs about one report per
-     * character instead of two. A release is only sent between repeats of
-     * the same key, when modifiers change, and at the end.
+     * Sends all queued key presses, each as a press followed straight away
+     * by a release, so a slow link can never leave a key held down (which
+     * makes Windows auto-repeat it).
      */
     private void drain() {
         drainScheduled.set(false);
-        byte lastKey = 0;
-        byte lastMods = 0;
-        boolean down = false;
         byte[] next;
         while ((next = pending.poll()) != null) {
-            byte key = next[0];
-            byte mods = next[1];
-            if (down && (key == lastKey || mods != lastMods || key == 0 || lastKey == 0)) {
-                send((byte) 0, (byte) 0);
-            }
-            send(key, mods);
-            down = true;
-            lastKey = key;
-            lastMods = mods;
+            send(next[0], next[1]);
+            send((byte) 0, (byte) 0);
         }
-        if (down) send((byte) 0, (byte) 0);
+    }
+
+    /** Number of key presses still waiting to be sent. */
+    int queued() {
+        return pending.size();
+    }
+
+    String diagnostics() {
+        long sent = reportsSent.get();
+        long avgUs = sent == 0 ? 0 : sendNanos.get() / sent / 1000;
+        return "Reports sent: " + sent
+                + " · busy retries: " + busyRetries.get()
+                + " · dropped: " + reportsDropped.get()
+                + " · avg send call: " + avgUs + " µs"
+                + " · waiting: " + pending.size()
+                + " · protocol: " + protocolMode;
     }
 
     /** Presses and releases only modifier keys, e.g. the Windows key alone. */
@@ -179,8 +190,21 @@ final class HidKeyboard {
         byte[] report = new byte[8];
         report[0] = modifiers;
         report[2] = key;
-        for (int attempt = 0; attempt < MAX_RETRIES; attempt++) {
-            if (h.sendReport(d, REPORT_ID, report)) return;
+        long begin = System.nanoTime();
+        long deadline = System.currentTimeMillis() + GIVE_UP_MS;
+        while (true) {
+            long t = System.nanoTime();
+            boolean ok = h.sendReport(d, REPORT_ID, report);
+            sendNanos.addAndGet(System.nanoTime() - t);
+            if (ok) {
+                reportsSent.incrementAndGet();
+                return;
+            }
+            if (host == null || System.currentTimeMillis() > deadline) {
+                reportsDropped.incrementAndGet();
+                return;
+            }
+            busyRetries.incrementAndGet();
             try {
                 Thread.sleep(RETRY_DELAY_MS);
             } catch (InterruptedException e) {
@@ -209,16 +233,8 @@ final class HidKeyboard {
                     "Phone Keyboard",
                     BluetoothHidDevice.SUBCLASS1_KEYBOARD,
                     DESCRIPTOR);
-            // Ask for a low-latency link (values in microseconds).
-            BluetoothHidDeviceAppQosSettings qos = new BluetoothHidDeviceAppQosSettings(
-                    BluetoothHidDeviceAppQosSettings.SERVICE_BEST_EFFORT,
-                    800,    // token rate
-                    9,      // token bucket size
-                    0,      // peak bandwidth
-                    11250,  // latency
-                    BluetoothHidDeviceAppQosSettings.MAX); // delay variation
             Executor executor = main::post;
-            boolean ok = hid.registerApp(sdp, null, qos, executor, callback);
+            boolean ok = hid.registerApp(sdp, null, null, executor, callback);
             if (!ok) {
                 listener.onStatus("Could not register as a keyboard. "
                         + "Another keyboard or mouse app may be using Bluetooth: close it and reopen this app.");
@@ -266,6 +282,11 @@ final class HidKeyboard {
             } else {
                 hid.reportError(device, BluetoothHidDevice.ERROR_RSP_UNSUPPORTED_REQ);
             }
+        }
+
+        @Override
+        public void onSetProtocol(BluetoothDevice device, byte protocol) {
+            protocolMode = protocol == BluetoothHidDevice.PROTOCOL_BOOT_MODE ? "boot" : "report";
         }
 
         @Override
