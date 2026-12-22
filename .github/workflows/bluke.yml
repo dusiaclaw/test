@@ -31,6 +31,22 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Give this build its own app ID, so it installs next to a Bluke from
+      # F-Droid or the Play Store instead of clashing with it.
+      - name: Use a separate app ID for this build
+        run: |
+          cat >> app/build.gradle.kts <<'KTS'
+
+          android {
+            buildTypes {
+              getByName("debug") {
+                applicationIdSuffix = ".selfbuilt"
+                versionNameSuffix = "-selfbuilt"
+              }
+            }
+          }
+          KTS
+
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
 
