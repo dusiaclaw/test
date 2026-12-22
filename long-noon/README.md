@@ -23,5 +23,6 @@ Progress is saved in the browser.
 | `tools/paint-airlock.html` | The code that paints the background |
 | `tools/bake.js` | Saves that painting as `img/airlock.webp` |
 | `tests/playthrough.js` | Plays the scene in a real browser (needs Playwright) |
+| `HANDOVER.md` | Guide for developers and coding assistants |
 
 The Boogaloo font is used under the SIL Open Font License (`fonts/OFL.txt`).
