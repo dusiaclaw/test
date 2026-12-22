@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Long Noon</title>
+<meta name="claude:search" content="The Long Noon is a playable point-and-click adventure game set in a space station on Mercury. The player walks an inspector around a hand-painted airlock hall, uses a hand, eye and mouth dial on objects, finds an item and questions a robot. It looks like a 1990s painted cartoon adventure.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10061a">
+<meta name="description" content="The Long Noon: a point-and-click space mystery on Mercury.">
+<style>
+@font-face { font-family: Boogaloo; src: url(fonts/boogaloo.woff2) format('woff2'); font-display: swap; }
+html, body { margin: 0; height: 100%; background: #10061a; overflow: hidden; }
+body { display: grid; place-items: center; font: 20px Boogaloo, sans-serif; color: #fff3d0; }
+canvas { display: block; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; grid-area: 1/1; }
+#msg { grid-area: 1/1; z-index: 1; padding: 1em; text-align: center; }
+#turn { display: none; position: fixed; bottom: 12vh; left: 0; right: 0; text-align: center; pointer-events: none; }
+@media (orientation: portrait) and (max-width: 700px) { #turn { display: block; } }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720" role="img" aria-label="The Long Noon, a point-and-click adventure game"></canvas>
+<div id="msg">Loading…</div>
+<div id="turn">Turn your phone sideways for a bigger picture</div>
+<script src="js/art.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/airlock.js"></script>
+</body>
+</html>
