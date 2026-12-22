@@ -63,6 +63,14 @@ const checks = {
     await p.waitForFunction(() => { const i = document.querySelector('.d-cards img'); return i && i.naturalWidth > 0; }); assert.equal(await p.locator('.d-cards img').count(), 1);
     await p.evaluate(() => { TB.store.set.pictures = 'drawn'; TB.go('cards'); }); assert.equal(await p.locator('.d-cards img').count(), 0);
   },
+  async 'account save: newest wins, an unsure read never overwrites'(p) {
+    const mock = (stored, cached) => p.addInitScript(([stored, cached]) => { window.__sets = []; const doc = { get: async () => ({ exists: !!stored, data: () => stored, metadata: { fromCache: cached } }), set: async d => { window.__sets.push(d); } }; window.claude = { use: async n => n === 'db' ? { doc: () => doc } : { id: async () => 'u1' } }; }, [stored, cached]);
+    const old = await p.evaluate(() => { TB.store.d.embers = 777; TB.store.d.rev = 50; TB.store.save(); return JSON.stringify(TB.store.d); });
+    await p.evaluate(() => localStorage.clear()); await mock({ rev: 51, save: old }, false); await p.reload();
+    await p.waitForFunction(() => TB.store.d.embers === 777); await p.evaluate(() => { TB.store.d.embers = 800; TB.store.save(); }); await p.waitForFunction(() => window.__sets.length === 1); assert.equal(await p.evaluate(() => JSON.parse(window.__sets[0].save).embers), 800);
+    await mock({ rev: 3, save: old }, false); await p.reload(); await p.waitForFunction(() => window.__sets.length === 1); assert.equal(await p.evaluate(() => TB.store.d.embers), 800, 'older account save must not win');
+    await mock(null, true); await p.reload(); await p.evaluate(() => TB.store.save()); await p.waitForTimeout(1900); assert.equal(await p.evaluate(() => window.__sets.length), 0, 'cached read must block writes');
+  },
   // split in two so it finishes with the rest
   'nothing overflows on phones': p => fits(p, [[360, 640], [375, 667], [390, 844], [844, 390]]),
   'nothing overflows on big screens': p => fits(p, [[768, 1024], [1024, 700], [1280, 720], [1600, 1000]]),

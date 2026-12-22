@@ -50,5 +50,6 @@ Every picture is currently a drawing made in code. To replace them, see [images-
     node tests/smoke.cjs                 # plays the page in Chromium (needs Playwright)
     node tests/balance.cjs 1200          # win rate per card and keeper
     node tests/tune-keepers.cjs volta    # searches for a harder deck for a keeper
+    node tests/economy.cjs               # matches needed to finish the collection
 
 Fonts: Dela Gothic One and Familjen Grotesk, both under the SIL Open Font License (see `fonts/`).
