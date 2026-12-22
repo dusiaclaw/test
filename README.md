@@ -116,3 +116,7 @@ Third-party libraries, included in `vendor/`:
 - jsQR 1.4.0, Apache-2.0 licence
 
 Game code: GNU General Public License v3.0 (GPL-3.0). See the `LICENSE` file.
+
+## Also in this repository
+
+[Tempo Brutto](tempo-brutto/), a collectible card game about keeping weather in matchboxes.
