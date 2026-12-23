@@ -49,6 +49,29 @@ def to_shape(im, aspect):
     return im.crop((x, y, x + W, y + H))
 
 
+def cut_out(im):
+    """Lift Pickle off his plain background, leaving the paper flowers behind."""
+    from PIL import ImageChops, ImageDraw, ImageFilter
+    im.thumbnail((1000, 1000), Image.LANCZOS)
+    w, h = im.size
+    r, g, b = im.split()
+    # the background is the only thing much greener than it is blue or red, and light
+    green = ImageChops.subtract(g, b).point(lambda v: 255 if v > 62 else 0)
+    green = ImageChops.multiply(green, ImageChops.subtract(g, r).point(lambda v: 255 if v > 28 else 0))
+    green = ImageChops.multiply(green, r.point(lambda v: 255 if 95 < v < 185 else 0))
+    solid = ImageChops.invert(green).filter(ImageFilter.MedianFilter(5))
+    ImageDraw.floodfill(solid, (w // 2, int(h * .6)), 128)  # everything joined to the middle
+    dog = solid.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
+    box = dog.getbbox()
+    out = im.convert("RGBA")
+    out.putalpha(dog)
+    out = out.crop(box)
+    s = max(out.size)
+    sq = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    sq.paste(out, ((s - out.width) // 2, s - out.height))
+    return sq
+
+
 def main():
     here, args = G.HERE, [a for a in sys.argv[1:] if a != "--preview"]
     sheets = {s["n"]: s for s in json.load(open(os.path.join(here, "image-sheets.json"), encoding="utf-8"))}
@@ -71,6 +94,8 @@ def main():
         boxes, sure = cut(im, s["cols"], s["rows"])
         for id_, box in zip(s["items"], boxes):
             pic = to_shape(im.crop(box), by[id_]["aspect"])
+            if id_ == "dog/pickle":
+                pic = cut_out(pic)
             size = G.SIZE[id_.split("/")[0]]
             pic.thumbnail((size, size), Image.LANCZOS)
             base = os.path.join(G.ART, by[id_]["file"])

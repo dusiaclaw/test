@@ -21,7 +21,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 ## Pictures
 
-Everything is currently drawn in code. To replace the drawings, see [images-to-generate.md](images-to-generate.md). The quickest way without a Google key is 12 sheets from the Gemini website, cut up by `crop_sheets.py`. With a key:
+The pictures in `art/` were made with Gemini from the 12 sheets. Settings can switch back to the drawings made in code. To redo pictures, see [images-to-generate.md](images-to-generate.md). The quickest way without a Google key is 12 sheets from the Gemini website, cut up by `crop_sheets.py`. With a key:
 
     export GEMINI_API_KEY=your-key
     pip install pillow                           # optional, makes files much smaller

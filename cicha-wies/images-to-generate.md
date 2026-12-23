@@ -507,12 +507,12 @@ Subject: head-and-shoulders portrait, facing the viewer, of a nosy man in a gree
 Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. One clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. Fill the whole frame edge to edge. No text, no letters, no numbers, no logo, no border, no frame.
 ```
 
-## Krysia from the Bus
+## Rysiek from the Bus
 
 File: `keeper-krysia.png`, shape 1:1
 
 ```
-Subject: head-and-shoulders portrait, facing the viewer, of a cheerful bus driver with curly red hair and a yellow cap. Papers: meadow green #8fd14a background, orange-red #f0522b, pale lime #d9f09a, dark green #1f9a50, white, black #17131c.
+Subject: head-and-shoulders portrait, facing the viewer, of a cheerful bus driver with curly red hair, a red moustache and a yellow cap. Papers: meadow green #8fd14a background, orange-red #f0522b, pale lime #d9f09a, dark green #1f9a50, white, black #17131c.
 Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. One clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. Fill the whole frame edge to edge. No text, no letters, no numbers, no logo, no border, no frame.
 ```
 
