@@ -41,9 +41,10 @@ KEEPERS.map(k => [k.id, k.name, k.el]).concat([['rival', 'Stranger', 'office']])
 Object.keys(PLACES).forEach(k => add('place', k, PLACES[k].name, '16:9', `Subject: a wide view of ${must(place, k)}. Keep the lower middle calm, because a label sits there. ${INK.mixed}`));
 Object.keys(CURIOS).forEach(k => add('curio', k, CURIOS[k].name, '1:1', `Subject: ${must(curio, k)}, one object on a flat yellow background. ${INK.kitchen}`));
 add('dog', 'pickle', 'Pickle the dog', '1:1', `Subject: Pickle, a small scruffy white village mutt with one black ear standing up, a black patch over one eye and a green collar with a round yellow tag, sitting and hoping for food, tongue out, whole body visible. Plain flat meadow green background. ${INK.road}`);
+add('hero', 'home', 'Home page', '1:1', `Subject: two original village women in flowered headscarves, one red and one blue, gossip over a huge plate of steaming pierogi. One whispers behind her hand, the other looks delightfully shocked. Two empty white speech bubbles float above them. In front sits Pickle, the same scruffy white dog with one black ear standing up, a black patch over one eye and a green collar with a round yellow tag, staring at the pierogi. Behind them a small white chapel with a red roof, two cottages and a picket fence, under a big egg-yolk yellow sun with red paper rays around the whole scene. A garland of folk flowers along the bottom. Round composition with empty space around it, on a plain flat very dark purple-black #1d1824 background.`);
 Object.keys(COVERS).forEach(k => add('cover', k, COVERS[k].name, '3:4', `Subject: a card back design: ${must(cover, k)}. Symmetrical and simple. ${INK.mixed}`));
 
-// The same pictures as 12 sheets, for the Gemini website: one request makes up to nine.
+// The same pictures as 13 sheets, for the Gemini website: one request makes up to nine.
 const SHEET_STYLE = STYLE.replace('One clear subject, large and centred, readable at thumbnail size.', 'In every picture: one clear subject, large and centred, readable at thumbnail size.').replace('Fill the whole frame edge to edge. ', '').replace('no border, no frame.', 'no captions.');
 const BG = { kitchen: 'egg-yolk yellow', fence: 'bright blue', road: 'meadow green', choir: 'lilac', office: 'salmon' };
 const cell = x => { const [k, id] = x.id.split('/');
@@ -58,11 +59,12 @@ for (let i = 0; i < square.length; i += 9) sheet(square.slice(i, i + 9), 3, 3, '
 const pl = of('place'); for (let i = 0; i < pl.length; i += 6) sheet(pl.slice(i, i + 6), 2, 3, '1:1', 'wide (landscape)');
 sheet(of('cover'), 3, 3, '3:4', 'upright (portrait, 3:4)');
 sheets.push({ n: sheets.length + 1, cols: 1, rows: 1, aspect: '1:1', items: ['dog/pickle'], prompt: list.find(x => x.id === 'dog/pickle').prompt + '\nSquare picture.' });
+sheets.push({ n: sheets.length + 1, cols: 1, rows: 1, aspect: '1:1', items: ['hero/home'], prompt: list.find(x => x.id === 'hero/home').prompt });
 { const all = sheets.flatMap(x => x.items); if (all.length !== list.length || new Set(all).size !== list.length || sheets.some(x => x.items.length !== x.cols * x.rows)) throw new Error('Sheets do not cover every picture once'); }
 fs.writeFileSync('image-sheets.json', JSON.stringify(sheets, null, 1) + '\n');
 
 fs.writeFileSync('images-to-generate.json', JSON.stringify({ styleReference: 'card/s4', images: list }, null, 1) + '\n');
-const heads = { card: 'Cards', keeper: 'Neighbours', place: 'Places', curio: 'Curios', cover: 'Card backs', dog: 'The dog' };
+const heads = { card: 'Cards', keeper: 'Neighbours', place: 'Places', curio: 'Curios', cover: 'Card backs', dog: 'The dog', hero: 'Home page' };
 fs.writeFileSync('images-to-generate.md', `# Images to generate
 
 ${list.length} pictures for Pierogi & Plotki. There are three ways to make them.

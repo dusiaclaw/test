@@ -22,7 +22,7 @@ API = "https://generativelanguage.googleapis.com/v1beta"
 # Tried in order; the first one your key can use wins. Override with --model.
 MODELS = ["gemini-nano-banana-3", "gemini-nano-banana-2.1", "gemini-3.1-flash-image", "gemini-2.5-flash-image"]
 EXT = (".webp", ".png", ".jpg", ".jpeg")
-SIZE = {"card": 640, "keeper": 640, "curio": 384, "cover": 640, "dog": 512, "place": 960}
+SIZE = {"card": 640, "keeper": 640, "curio": 384, "cover": 640, "dog": 512, "hero": 1100, "place": 960}
 
 
 class Stop(Exception):

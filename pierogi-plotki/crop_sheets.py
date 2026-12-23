@@ -72,6 +72,22 @@ def cut_out(im):
     return sq
 
 
+def cut_round(im):
+    """Lift the home page picture off its dark background."""
+    from PIL import ImageChops, ImageDraw, ImageFilter
+    w, h = im.size
+    r, g, b = im.split()
+    top = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    m = top.point(lambda v: 0 if v < 84 else 255).filter(ImageFilter.MedianFilter(5))
+    for c in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]:
+        if m.getpixel(c) == 0:
+            ImageDraw.floodfill(m, c, 128)  # only the dark that reaches the corners
+    a = m.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1))
+    out = im.convert("RGBA")
+    out.putalpha(a)
+    return out.crop(tuple(round(v * w) for v in (.0673, .0652, .9327, .9306)))
+
+
 def main():
     here, args = G.HERE, [a for a in sys.argv[1:] if a != "--preview"]
     sheets = {s["n"]: s for s in json.load(open(os.path.join(here, "image-sheets.json"), encoding="utf-8"))}
@@ -96,6 +112,8 @@ def main():
             pic = to_shape(im.crop(box), by[id_]["aspect"])
             if id_ == "dog/pickle":
                 pic = cut_out(pic)
+            if id_ == "hero/home":
+                pic = cut_round(pic)
             size = G.SIZE[id_.split("/")[0]]
             pic.thumbnail((size, size), Image.LANCZOS)
             base = os.path.join(G.ART, by[id_]["file"])

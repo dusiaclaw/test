@@ -85,6 +85,7 @@ window.ART_MANIFEST = {
  "curio/lantern": "curio-lantern.webp",
  "curio/map": "curio-map.webp",
  "dog/pickle": "dog-pickle.webp",
+ "hero/home": "hero-home.webp",
  "cover/plain": "cover-plain.webp",
  "cover/stripe": "cover-stripe.webp",
  "cover/dots": "cover-dots.webp",

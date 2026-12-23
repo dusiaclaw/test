@@ -155,6 +155,10 @@
     ...Object.keys(EL).map(k => E(k, [6,10], 7, play(k))), E('big', [2,3], 30, (n, pl) => pl ? `Wygraj miejsca z siłą 20 lub więcej (${n})` : `Win ${n} places with 20 power or more`),
     E('move', [5,9], 8, (n, pl) => pl ? `Przenieś swoje karty (${n} razy)` : `Move your cards ${n} times`), E('freeze', [3,6], 12, (n, pl) => pl ? `Zatkaj karty rywala (${n})` : `Leave ${n} enemy cards speechless`), E('dog', [2,3], 25, (n, pl) => pl ? `Zakończ grę z Ogórkiem u siebie (${n} razy)` : `End ${n} games with Pickle on your side`),
   ];
+  const GOSSIP = [ // what the two neighbours on the home page are saying
+    [['Did you hear?', 'Słyszałaś?'], ['No! Tell me!', 'Nie! Mów!']], [['He bought margarine.', 'Kupił margarynę.'], ['For guests?!', 'Dla gości?!']], [['The hen is back.', 'Kura wróciła.'], ['With whom?', 'Z kim?']],
+    [['She used a recipe.', 'Z przepisu robiła.'], ['From a book?!', 'Z książki?!']], [['Eleven pierogi.', 'Jedenaście pierogów.'], ['And then cake?', 'A potem ciasto?']], [['The gnome moved.', 'Krasnal się ruszył.'], ['Again?', 'Znowu?']], [['I said nothing.', 'Nic nie mówiłam.'], ['Say it again.', 'Powtórz.']],
+  ];
   const RIVALS = [['Cousin Wiesiek','Kuzyn Wiesiek'],['The Honey Man','Pan od miodu'],['A Very Old Altar Boy','Bardzo stary ministrant'],['The Beekeeper\'s Ex','Była pszczelarza'],['Two Lost Cyclists','Dwoje zgubionych rowerzystów'],['Mushroom King Edzio','Król grzybów Edzio'],['The Substitute Postwoman','Listonoszka na zastępstwie'],['Someone\'s Son-in-Law','Czyjś zięć'],['The Wedding Singer','Wodzirej'],['A Goose','Gęś']].map(n => named({}, n));
 
   const TB = root.TB = root.TB || {};
@@ -163,6 +167,6 @@
   // Polish counts: 1 jajko, 2 jajka, 5 jajek
   TB.num = (n, one, few, many) => `${n} ${n === 1 ? one : n % 10 > 1 && n % 10 < 5 && (n % 100 < 12 || n % 100 > 14) ? few : many}`;
   TB.setLang = l => { TB.lang = l; const i = l === 'pl' ? 1 : 0; L.forEach(([o, k, p]) => { o[k] = p[i]; }); };
-  Object.assign(TB, { EL, CARDS, ALL, RARITY, PHEN, PLACES, KEEPERS, CURIOS, FEATS, COVERS, FINISH, BUNDLES, STARTER, STARTER_EXTRA, ERRANDS, RIVALS, L10N: L });
+  Object.assign(TB, { EL, CARDS, ALL, RARITY, PHEN, PLACES, KEEPERS, CURIOS, FEATS, COVERS, FINISH, BUNDLES, STARTER, STARTER_EXTRA, ERRANDS, RIVALS, GOSSIP, L10N: L });
   if (typeof module !== 'undefined') module.exports = TB;
 })(typeof window !== 'undefined' ? window : globalThis);

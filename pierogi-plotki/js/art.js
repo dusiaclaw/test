@@ -160,7 +160,10 @@
   // The title picture: two gossips over a mountain of pierogi, and Pickle hoping
   const hero = () => {
     const file = (root.ART_MANIFEST || {})['dog/pickle'], pic = file && TB.store.set.pictures === 'made';
-    const home = (root.ART_MANIFEST || {})['hero/home']; if (home && TB.store.set.pictures === 'made') return `<img class="art hero-art" src="art/${home}" alt="Two neighbours gossiping over a pile of pierogi, with Pickle the dog">`;
+    const home = (root.ART_MANIFEST || {})['hero/home']; if (home && TB.store.set.pictures === 'made') { // the picture's two bubbles are empty: fill them with today's gossip
+      const g = TB.GOSSIP[Math.floor(Math.random() * TB.GOSSIP.length)];
+      return `<div class="hero-pic"><img class="art hero-art" src="art/${home}" width="1100" height="1100" alt="Two neighbours gossiping over a pile of pierogi, with Pickle the dog"><span class="say1">${TB.t(...g[0])}</span><span class="say2">${TB.t(...g[1])}</span></div>`;
+    }
     const dots3 = F('k', c(-9, -1, 2.6) + c(0, -1, 2.6) + c(9, -1, 2.6)), say = (x, y, s, flip, cls) => `<g class="${cls}">` + T(x, y, s, flip ? `<g transform="scale(-1 1)">${bubble(0, 0, 1)}</g>` + dots3 : bubble(0, 0, 1, dots3)) + '</g>';
     return `<svg viewBox="0 0 300 300" class="art hero-art" role="img" aria-label="Two neighbours gossiping over a pile of pierogi, with Pickle the dog">
     <g class="h-rays">${ring(20, t => F(2, p(`M150 150L${polar(150, 150, 142, t)}L${polar(150, 150, 142, t + .157)}Z`)))}${F(2, c(150, 150, 112))}${ring(20, t => F(1, c(...polar(150, 150, 122, t + .078), 5)))}</g>${F(1, c(150, 150, 96))}
