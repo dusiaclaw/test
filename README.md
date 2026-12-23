@@ -119,4 +119,5 @@ Game code: GNU General Public License v3.0 (GPL-3.0). See the `LICENSE` file.
 
 ## Also in this repository
 
-[Tempo Brutto](tempo-brutto/), a collectible card game about keeping weather in matchboxes.
+- [Tempo Brutto](tempo-brutto/), a collectible card game about keeping weather in matchboxes.
+- [Cicha Wieś](cicha-wies/), a collectible card game about a quiet village at war with itself.
