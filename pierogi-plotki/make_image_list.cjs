@@ -65,7 +65,7 @@ fs.writeFileSync('images-to-generate.json', JSON.stringify({ styleReference: 'ca
 const heads = { card: 'Cards', keeper: 'Neighbours', place: 'Places', curio: 'Curios', cover: 'Card backs', dog: 'The dog' };
 fs.writeFileSync('images-to-generate.md', `# Images to generate
 
-${list.length} pictures for Cicha Wieś. There are three ways to make them.
+${list.length} pictures for Pierogi & Plotki. There are three ways to make them.
 
 ## A. ${sheets.length} sheets on the Gemini website (no key)
 

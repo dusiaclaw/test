@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Cicha Wieś's pictures with Nano Banana (Gemini image models).
+"""Generate Pierogi & Plotki's pictures with Nano Banana (Gemini image models).
 
     export GEMINI_API_KEY=your-key          key from https://aistudio.google.com/apikey
     python3 generate_images.py --only card/s4     one picture, to check the style

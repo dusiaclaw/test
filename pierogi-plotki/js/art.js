@@ -157,10 +157,20 @@
     sun: () => vsym(mir(sprig(20, 22, .9))) + sun(50, 70, 25) + T(50, 70, 2.300, smile),
   };
 
-  // The title picture: a folded paper cut with Pickle in the middle of it all
-  const hero = () => { const big = (x, y, s, col) => T(x, y, s, P(col, p('M-26 -14C-34 -30 -18 -34 -14 -20C-8 -8 0 -8 4 -22C10 -32 22 -28 18 -16C22 6 14 20 0 22C-16 22 -24 6 -26 -14Z')) + P(1, p('M4 -24Q0 -36 7 -32Q10 -39 13 -32Q20 -34 17 -24Z')) + F(1, p('M18 -20L29 -17L18 -13Z')) + F('k', c(12, -20, 2)) + F('w', p('M-16 -4Q-6 -10 4 0Q-4 12 -14 8Z')) + F('g', p('M-10 0L0 2L-9 6Z')) + L('M-4 22V33M6 21V33', 3.500, 1));
-    return `<svg viewBox="0 0 300 300" class="art hero-art" role="img" aria-label="Pickle">${`<g class="h-rays">${ring(20, t => F(2, p(`M150 150L${polar(150, 150, 142, t)}L${polar(150, 150, 142, t + .157)}Z`)))}${F(2, c(150, 150, 112))}${ring(20, t => F(1, c(...polar(150, 150, 122, t + .078), 5)))}</g>`}${F(1, c(150, 150, 92))}
-    ${mir(leaf(92, 262, 2, -64) + leaf(66, 246, 1.700, -34) + leaf(112, 274, 1.700, -84), 150)}${mir(house(92, 118, 1.150, 'w', 3), 150)}${chapel(150, 122, 1.250)}<g class="h-bird">${mir(big(58, 176, 1.350, 3), 150)}</g>${flower(150, 262, 25, 2, 1, 12)}${mir(flower(98, 254, 16, 3, 'w') + flower(50, 236, 12, 1, 2), 150)}<g class="h-dog">${T(146, 206, 1.650, dogG(1))}</g></svg>`; };
+  // The title picture: two gossips over a mountain of pierogi, and Pickle hoping
+  const hero = () => {
+    const file = (root.ART_MANIFEST || {})['dog/pickle'], pic = file && TB.store.set.pictures === 'made';
+    const home = (root.ART_MANIFEST || {})['hero/home']; if (home && TB.store.set.pictures === 'made') return `<img class="art hero-art" src="art/${home}" alt="Two neighbours gossiping over a pile of pierogi, with Pickle the dog">`;
+    const dots3 = F('k', c(-9, -1, 2.6) + c(0, -1, 2.6) + c(9, -1, 2.6)), say = (x, y, s, flip, cls) => `<g class="${cls}">` + T(x, y, s, flip ? `<g transform="scale(-1 1)">${bubble(0, 0, 1)}</g>` + dots3 : bubble(0, 0, 1, dots3)) + '</g>';
+    return `<svg viewBox="0 0 300 300" class="art hero-art" role="img" aria-label="Two neighbours gossiping over a pile of pierogi, with Pickle the dog">
+    <g class="h-rays">${ring(20, t => F(2, p(`M150 150L${polar(150, 150, 142, t)}L${polar(150, 150, 142, t + .157)}Z`)))}${F(2, c(150, 150, 112))}${ring(20, t => F(1, c(...polar(150, 150, 122, t + .078), 5)))}</g>${F(1, c(150, 150, 96))}
+    ${mir(house(104, 104, 1, 'w', 3), 150)}${chapel(150, 104, 1.05)}
+    ${man(74, 160, 1.75, { h: 'scarf', hc: 2, coat: 'g', f: sing, r: 5 })}${man(226, 160, 1.75, { h: 'scarf', hc: 3, coat: 2, f: smile, r: -5 })}
+    ${say(62, 92, 1.1, true, 'h-say1')}${say(238, 92, 1.1, false, 'h-say2')}
+    ${mir(leaf(84, 268, 1.9, -66) + leaf(60, 250, 1.5, -36) + leaf(108, 280, 1.5, -86), 150)}
+    ${P('w', e(150, 246, 84, 17))}${F(2, e(150, 244, 70, 11))}${[[96, 240], [128, 243], [160, 243], [112, 222], [144, 224], [128, 205]].map((q, i) => pier(q[0], q[1], 1.12, i % 3 * 5 - 5)).join('')}
+    ${flower(150, 278, 17, 2, 1, 10)}${mir(flower(112, 274, 12, 3, 'w') + flower(82, 262, 10, 1, 2), 150)}
+    <g class="h-dog">${pic ? `<image href="art/${file}" x="156" y="158" width="92" height="92"/>` : T(202, 220, 1.05, dogG(1))}</g></svg>`; };
 
   const cache = {}, LIST = { card: S, place: PL, keeper: KP, curio: CU, cover: COV, dog: { pickle: () => T(47, 60, 1.250, dogG(1)) } };
   const BOX = { card: '0 0 100 100', place: '0 0 160 90', keeper: '0 0 100 100', curio: '0 0 100 100', cover: '0 0 100 140', dog: '0 0 100 100' };

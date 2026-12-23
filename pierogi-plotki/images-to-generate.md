@@ -1,6 +1,6 @@
 # Images to generate
 
-94 pictures for Cicha Wieś. There are three ways to make them.
+94 pictures for Pierogi & Plotki. There are three ways to make them.
 
 ## A. 12 sheets on the Gemini website (no key)
 

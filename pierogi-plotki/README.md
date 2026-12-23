@@ -1,6 +1,13 @@
-# Cicha Wieś
+<img src="icons/icon-192.png" width="96" align="right" alt="">
 
-A collectible card game about a quiet Polish village where everyone is politely at war. The name means "Quiet Village". All characters are original.
+# Pierogi & Plotki
+
+A collectible card game about dumplings and gossip in Cicha Wieś, a quiet Polish village where everyone is politely at war. *Plotki* means gossip.
+
+![Home page](screenshots/home.png)
+![A game in progress](screenshots/game.png)
+
+ All characters are original.
 
 Open `index.html` in a browser. There is nothing to install or build.
 
@@ -37,6 +44,7 @@ The pictures in `art/` were made with Gemini from the 12 sheets. Settings can sw
 | `js/store.js` | Save, settings, market, rewards |
 | `js/match.js`, `js/screens.js`, `js/cards.js` | Interface |
 | `js/art.js`, `js/fx.js`, `js/audio.js` | Drawings, effects, sound |
+| `icons/icon.py` | Draws the icon |
 | `make_image_list.cjs` | Rebuilds the picture list after changing cards |
 
 ## Tests

@@ -29,7 +29,7 @@
     const d = st.d, nx = KEEPERS.findIndex(k => !d.beaten[k.id]), k = KEEPERS[nx < 0 ? KEEPERS.length - 1 : nx], saved = st.loadMatch(), dk = d.decks[d.deck];
     $('#screen').append(h(`<div class="home">
       <section class="hero"><div class="h-box">${TB.hero()}</div>
-        <div class="h-t"><h1>Cicha Wieś</h1><p>${t('A quiet village. Everyone in it is at war, politely.', 'Spokojna okolica. Wszyscy toczą tu wojnę, bardzo uprzejmie.')}</p>
+        <div class="h-t"><h1>Pierogi <i>&amp;</i><br>Plotki</h1><p>${t('Dumplings and gossip in the quiet village of Cicha Wieś, where everyone is politely at war.', 'Spokojna wieś Cicha Wieś. Wszyscy toczą tu wojnę, bardzo uprzejmie.')}</p>
         ${saved ? `<button class="btn go xl" id="resume">${t(`Resume your game`, `Wróć do gry`)}</button>` : ''}
         <button class="btn ${saved ? 'ghost' : 'go'} xl" id="next">${nx < 0 ? t('Rematch: ', 'Rewanż: ') + esc(k.name) : t(`Play ${esc(k.name)}`, `Graj: ${esc(k.name)}`)}</button>
         <button class="btn ghost xl" id="street">${t(`Play a stranger`, `Gra z kimś obcym`)}</button>

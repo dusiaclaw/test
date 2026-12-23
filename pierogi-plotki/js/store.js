@@ -2,6 +2,7 @@
 // claude.ai artifact with a database, the save also follows you between devices.
 (function (root) {
   const TB = root.TB, { CARDS, ALL, RARITY, EL } = TB;
+  // Keys keep the game's first name, so progress from before the rename still loads
   const KEY = 'cicha-wies:save', SKEY = 'cicha-wies:settings', MKEY = 'cicha-wies:match';
   const R = Math.random, pick = a => a[Math.floor(R() * a.length)];
   const read = k => { try { return JSON.parse(root.localStorage.getItem(k)); } catch (e) { return null; } };
