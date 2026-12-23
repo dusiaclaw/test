@@ -42,13 +42,40 @@ Object.keys(PLACES).forEach(k => add('place', k, PLACES[k].name, '16:9', `Subjec
 Object.keys(CURIOS).forEach(k => add('curio', k, CURIOS[k].name, '1:1', `Subject: ${must(curio, k)}, one object on a flat yellow background. ${INK.kitchen}`));
 add('dog', 'pickle', 'Pickle the dog', '1:1', `Subject: Pickle, a small scruffy white village mutt with one black ear standing up, a black patch over one eye and a green collar with a round yellow tag, sitting and hoping for food, tongue out, whole body visible. Plain flat meadow green background. ${INK.road}`);
 Object.keys(COVERS).forEach(k => add('cover', k, COVERS[k].name, '3:4', `Subject: a card back design: ${must(cover, k)}. Symmetrical and simple. ${INK.mixed}`));
+
+// The same pictures as 12 sheets, for the Gemini website: one request makes up to nine.
+const SHEET_STYLE = STYLE.replace('One clear subject, large and centred, readable at thumbnail size.', 'In every picture: one clear subject, large and centred, readable at thumbnail size.').replace('Fill the whole frame edge to edge. ', '').replace('no border, no frame.', 'no captions.');
+const BG = { kitchen: 'egg-yolk yellow', fence: 'bright blue', road: 'meadow green', choir: 'lilac', office: 'salmon' };
+const cell = x => { const [k, id] = x.id.split('/');
+  if (k === 'card') return `${card[id]}. Background: ${BG[CARDS[id].el]}.`;
+  if (k === 'keeper') return `head-and-shoulders portrait of ${keeper[id]}. Background: ${BG[(KEEPERS.find(q => q.id === id) || { el: 'office' }).el]}.`;
+  if (k === 'curio') return `${curio[id]}, a single object. Background: egg-yolk yellow.`;
+  if (k === 'place') return `a wide view of ${place[id]}. Keep the lower middle calm.`;
+  if (k === 'cover') return `a symmetrical pattern: ${cover[id]}. Background: red or blue.`; };
+const of = k => list.filter(x => x.id.startsWith(k + '/')), byEl = ALL.concat('rumour').map(c => list.find(x => x.id === 'card/' + c)), square = [...byEl, ...of('keeper'), ...of('curio')], sheets = [];
+const sheet = (items, cols, rows, aspect, shape) => sheets.push({ n: sheets.length + 1, cols, rows, aspect, items: items.map(x => x.id), prompt: `Create one single image with aspect ratio ${aspect}: a contact sheet of ${items.length} separate pictures in a strict grid of ${cols} columns and ${rows} rows. All cells are exactly the same size and ${shape}. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: ${SHEET_STYLE}\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\n${Array.from({ length: rows }, (_, r) => `Row ${r + 1}, left to right:\n` + items.slice(r * cols, r * cols + cols).map(x => '- ' + cell(x)).join('\n')).join('\n\n')}` });
+for (let i = 0; i < square.length; i += 9) sheet(square.slice(i, i + 9), 3, 3, '1:1', 'square');
+const pl = of('place'); for (let i = 0; i < pl.length; i += 6) sheet(pl.slice(i, i + 6), 2, 3, '1:1', 'wide (landscape)');
+sheet(of('cover'), 3, 3, '3:4', 'upright (portrait, 3:4)');
+sheets.push({ n: sheets.length + 1, cols: 1, rows: 1, aspect: '1:1', items: ['dog/pickle'], prompt: list.find(x => x.id === 'dog/pickle').prompt + '\nSquare picture.' });
+{ const all = sheets.flatMap(x => x.items); if (all.length !== list.length || new Set(all).size !== list.length || sheets.some(x => x.items.length !== x.cols * x.rows)) throw new Error('Sheets do not cover every picture once'); }
+fs.writeFileSync('image-sheets.json', JSON.stringify(sheets, null, 1) + '\n');
+
 fs.writeFileSync('images-to-generate.json', JSON.stringify({ styleReference: 'card/s4', images: list }, null, 1) + '\n');
 const heads = { card: 'Cards', keeper: 'Neighbours', place: 'Places', curio: 'Curios', cover: 'Card backs', dog: 'The dog' };
 fs.writeFileSync('images-to-generate.md', `# Images to generate
 
-${list.length} pictures for Cicha Wieś. There are two ways to make them.
+${list.length} pictures for Cicha Wieś. There are three ways to make them.
 
-## A. Let the script do it
+## A. ${sheets.length} sheets on the Gemini website (no key)
+
+Paste each prompt from \`image-sheets.json\` into Gemini, save the results in \`sheets/\` as
+\`sheet-01.png\`, \`sheet-02.png\` and so on, then cut them up:
+
+    pip install pillow
+    python3 crop_sheets.py
+
+## B. Let the script do it with a key
 
     export GEMINI_API_KEY=your-key
     python3 generate_images.py --only card/s4      # one picture first, to check the style
@@ -56,7 +83,7 @@ ${list.length} pictures for Cicha Wieś. There are two ways to make them.
 
 It saves into \`art/\`, skips what is already there, and can be stopped and restarted.
 
-## B. Paste prompts by hand
+## C. Paste single prompts by hand
 
 Paste a prompt into Nano Banana, save the picture in \`art/\` under the file name shown
 (.png, .jpg or .webp all work), then run \`python3 generate_images.py --scan\`.
@@ -64,4 +91,4 @@ Make **Sunday Broth** first and attach it to the later prompts as the style refe
 
 The game uses whatever it finds and keeps its own drawings for the rest.
 ${Object.keys(heads).map(h => `\n# ${heads[h]}\n` + list.filter(x => x.id.startsWith(h + '/')).map(x => `\n## ${x.name}\n\nFile: \`${x.file}.png\`, shape ${x.aspect}\n\n\`\`\`\n${x.prompt}\n\`\`\`\n`).join('')).join('')}`);
-console.log(list.length + ' images listed');
+console.log(`${list.length}` + ` images listed, ${sheets.length} sheets`);

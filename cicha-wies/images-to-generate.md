@@ -1,8 +1,16 @@
 # Images to generate
 
-94 pictures for Cicha Wieś. There are two ways to make them.
+94 pictures for Cicha Wieś. There are three ways to make them.
 
-## A. Let the script do it
+## A. 12 sheets on the Gemini website (no key)
+
+Paste each prompt from `image-sheets.json` into Gemini, save the results in `sheets/` as
+`sheet-01.png`, `sheet-02.png` and so on, then cut them up:
+
+    pip install pillow
+    python3 crop_sheets.py
+
+## B. Let the script do it with a key
 
     export GEMINI_API_KEY=your-key
     python3 generate_images.py --only card/s4      # one picture first, to check the style
@@ -10,7 +18,7 @@
 
 It saves into `art/`, skips what is already there, and can be stopped and restarted.
 
-## B. Paste prompts by hand
+## C. Paste single prompts by hand
 
 Paste a prompt into Nano Banana, save the picture in `art/` under the file name shown
 (.png, .jpg or .webp all work), then run `python3 generate_images.py --scan`.

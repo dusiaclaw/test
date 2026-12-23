@@ -1,0 +1,204 @@
+[
+ {
+  "n": 1,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/s1",
+   "card/s2",
+   "card/s3",
+   "card/s4",
+   "card/s5",
+   "card/s6",
+   "card/s7",
+   "card/s8",
+   "card/s9"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a big red pot of steaming beetroot soup with a folk flower on its side. Background: egg-yolk yellow.\n- a glass jar of bubbling sourdough starter overflowing at the top, with a small contented smile. Background: egg-yolk yellow.\n- a hand placing one more dumpling on an already full plate. Background: egg-yolk yellow.\n\nRow 2, left to right:\n- a wide bowl of golden chicken broth with noodles, carrot and parsley, a sun rising behind it. Background: egg-yolk yellow.\n- an open handwritten recipe book locked with a tiny golden padlock. Background: egg-yolk yellow.\n- a sly cook copying a recipe while peeking over an older woman's shoulder. Background: egg-yolk yellow.\n\nRow 3, left to right:\n- a grumpy white horseradish root with green leaves, surrounded by falling tears. Background: egg-yolk yellow.\n- a crowd of cheerful villagers squeezing through a doorway at once. Background: egg-yolk yellow.\n- a table with an embroidered white tablecloth, a pot and jars, treated like a treasure. Background: egg-yolk yellow."
+ },
+ {
+  "n": 2,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/s10",
+   "card/r1",
+   "card/r2",
+   "card/r3",
+   "card/r4",
+   "card/r5",
+   "card/r6",
+   "card/r7",
+   "card/r8"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- an enormous mountain of pierogi with a tiny flag on the summit and red rays behind it. Background: egg-yolk yellow.\n- two women in headscarves whispering across a picket fence. Background: bright blue.\n- a man with a black moustache leaning over a fence with one finger raised, giving advice. Background: bright blue.\n\nRow 2, left to right:\n- a very tall flowering hedge with two eyes peeking out of it. Background: bright blue.\n- a garden gnome with a tall pointed blue hat and a knowing look. Background: bright blue.\n- five small houses each with an empty speech bubble above the roof, all talking at once. Background: bright blue.\n\nRow 3, left to right:\n- a stern sun with a flat face rising over a fence, everything lit up. Background: bright blue.\n- a woman in a headscarf mid-story with three ever larger empty speech bubbles. Background: bright blue.\n- a black cat sitting on a white fence at dusk, looking superior. Background: bright blue."
+ },
+ {
+  "n": 3,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/r9",
+   "card/r10",
+   "card/w1",
+   "card/w2",
+   "card/w3",
+   "card/w4",
+   "card/w5",
+   "card/w6",
+   "card/w7"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a window with drawn lace curtains, one corner lifted by a finger. Background: bright blue.\n- an enormous ornate old book with brass corners and a folk flower on its cover. Background: bright blue.\n- a small red car with a white goose looking out of the window. Background: meadow green.\n\nRow 2, left to right:\n- a man in a hat speeding downhill on a red bicycle towards a pond, feet off the pedals. Background: meadow green.\n- a white hen sprinting down a road with great determination. Background: meadow green.\n- a yellow detour arrow sign between two traffic cones on a country road. Background: meadow green.\n\nRow 3, left to right:\n- a narrow path through a poppy field with a bull watching from the side. Background: meadow green.\n- a wooden signpost with three crooked arrows pointing in different directions. Background: meadow green.\n- an old country bus full of passengers on a dusty road. Background: meadow green."
+ },
+ {
+  "n": 4,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/w8",
+   "card/w9",
+   "card/w10",
+   "card/f1",
+   "card/f2",
+   "card/f3",
+   "card/f4",
+   "card/f5",
+   "card/f6"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a small red tractor puffing smoke, driven by a proud grandfather. Background: meadow green.\n- a huge harvest wreath of wheat, flowers and ribbons on a decorated trailer. Background: meadow green.\n- a majestic white stork landing on its nest above the village rooftops with a sunrise behind. Background: meadow green.\n\nRow 2, left to right:\n- an old lady with a white bun holding a finger to her lips, very strict. Background: lilac.\n- a curly-haired singer with closed eyes holding a terrible note, bent musical notes flying off. Background: lilac.\n- a window pane cracking from one very high musical note. Background: lilac.\n\nRow 3, left to right:\n- one enormous disapproving eye with a raised eyebrow. Background: lilac.\n- a village brass band with a huge tuba and a drum. Background: lilac.\n- a carved wooden church pew with one embroidered cushion, clearly reserved. Background: lilac."
+ },
+ {
+  "n": 5,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/f7",
+   "card/f8",
+   "card/f9",
+   "card/f10",
+   "card/t1",
+   "card/t2",
+   "card/t3",
+   "card/t4",
+   "card/t5"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a great bronze bell mid-swing with sound waves. Background: lilac.\n- an endless scroll of sheet music unrolling across the floor of a choir loft. Background: lilac.\n- a bald tenor with a white moustache asleep on his chair in the middle of a concert. Background: lilac.\n\nRow 2, left to right:\n- a single candle in deep darkness with a ring of tiny lights and white flowers, silent and solemn. Background: lilac.\n- a giant red rubber stamp landing on a form. Background: salmon.\n- an office shredder eating a document, paper ribbons pouring out. Background: salmon.\n\nRow 3, left to right:\n- a form with an empty dashed rectangle where something should have been attached, and a paper clip. Background: salmon.\n- an organisation chart of little boxes, one of them crossed out. Background: salmon.\n- an old biscuit tin full of coins. Background: salmon."
+ },
+ {
+  "n": 6,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "card/t6",
+   "card/t7",
+   "card/t8",
+   "card/t9",
+   "card/t10",
+   "card/rumour",
+   "keeper/jadzia",
+   "keeper/zenon",
+   "keeper/krysia"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- four bored officials sitting behind one long blue table. Background: salmon.\n- a dignified white goat with curved horns and a leaf in its mouth, sitting on an office chair. Background: salmon.\n- an inspector in a dark hat looking through a large magnifying glass. Background: salmon.\n\nRow 2, left to right:\n- small houses swapping their number plates with arrows between them, plates left blank. Background: salmon.\n- an official parchment with a grand rosette and ribbon, golden rays behind it, held up by two storks. Background: salmon.\n- a smiling empty speech bubble with little legs, running. Background: bright blue.\n\nRow 3, left to right:\n- head-and-shoulders portrait of a round, rosy-cheeked aunt in a red headscarf and white apron holding a ladle. Background: egg-yolk yellow.\n- head-and-shoulders portrait of a nosy man in a green cap with a big black moustache peering over a white fence. Background: bright blue.\n- head-and-shoulders portrait of a cheerful bus driver with curly red hair and a yellow cap. Background: meadow green."
+ },
+ {
+  "n": 7,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "keeper/walenty",
+   "keeper/bozena",
+   "keeper/gawron",
+   "keeper/eulalia",
+   "keeper/dusza",
+   "keeper/warsaw",
+   "keeper/onufry",
+   "keeper/rival",
+   "curio/whistle"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- head-and-shoulders portrait of a bald, dreamy organist with closed eyes, black tailcoat and white bow tie. Background: lilac.\n- head-and-shoulders portrait of a clerk with ginger bun and round glasses behind an office window, unimpressed. Background: salmon.\n- head-and-shoulders portrait of two nearly identical elderly sisters in black headscarves, one silent, one talking, a crow above them. Background: bright blue.\n\nRow 2, left to right:\n- head-and-shoulders portrait of a severe retired schoolteacher with a white bun, a black dress, a flower brooch and a pointer. Background: lilac.\n- head-and-shoulders portrait of a night inspector in a blue hat and coat with a clipboard under a crescent moon. Background: salmon.\n- head-and-shoulders portrait of a city man with big curly black hair, sunglasses and an orange coat, looking for a phone signal in a meadow. Background: meadow green.\n\nRow 3, left to right:\n- head-and-shoulders portrait of a proud village head with a white moustache, black hat and red sash holding a large stamp, sun rays behind him. Background: egg-yolk yellow.\n- head-and-shoulders portrait of a mysterious stranger in a red cap and green coat, plain background. Background: salmon.\n- a painted clay whistle shaped like a rooster, a single object. Background: egg-yolk yellow."
+ },
+ {
+  "n": 8,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "curio/glass",
+   "curio/shoe",
+   "curio/phone",
+   "curio/bell",
+   "curio/fork",
+   "curio/hen",
+   "curio/pig",
+   "curio/lantern",
+   "curio/map"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and square. Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a pair of thick round reading glasses, a single object. Background: egg-yolk yellow.\n- a red-painted lucky horseshoe, a single object. Background: egg-yolk yellow.\n- an old black dial telephone with a red receiver, a single object. Background: egg-yolk yellow.\n\nRow 2, left to right:\n- a shiny bicycle bell painted with a flower, a single object. Background: egg-yolk yellow.\n- a steel tuning fork ringing, a single object. Background: egg-yolk yellow.\n- a white hen on a nest beside one egg, a single object. Background: egg-yolk yellow.\n\nRow 3, left to right:\n- a pink piggy bank painted with folk flowers, one coin above it, a single object. Background: egg-yolk yellow.\n- a glowing porch lantern, a single object. Background: egg-yolk yellow.\n- a folded hand-drawn map with a red dotted route, a single object. Background: egg-yolk yellow."
+ },
+ {
+  "n": 9,
+  "cols": 2,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "place/stop",
+   "place/garden",
+   "place/radio",
+   "place/cross",
+   "place/hall",
+   "place/tower"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 6 separate pictures in a strict grid of 2 columns and 3 rows. All cells are exactly the same size and wide (landscape). Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a wide view of a village bus stop shelter beside an empty road. Keep the lower middle calm.\n- a wide view of allotment gardens with cabbages, flowers and a tiny shed. Keep the lower middle calm.\n\nRow 2, left to right:\n- a wide view of a pole with old street loudspeakers sending out sound waves over the village. Keep the lower middle calm.\n- a wide view of a crossroads seen from above between four flowering fields. Keep the lower middle calm.\n\nRow 3, left to right:\n- a wide view of a village fire station decorated for a disco with coloured light beams and a mirror ball. Keep the lower middle calm.\n- a wide view of an old brick water tower above the fields. Keep the lower middle calm."
+ },
+ {
+  "n": 10,
+  "cols": 2,
+  "rows": 3,
+  "aspect": "1:1",
+  "items": [
+   "place/post",
+   "place/chapel",
+   "place/culture",
+   "place/pitch",
+   "place/shop",
+   "place/market"
+  ],
+  "prompt": "Create one single image with aspect ratio 1:1: a contact sheet of 6 separate pictures in a strict grid of 2 columns and 3 rows. All cells are exactly the same size and wide (landscape). Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a wide view of a small yellow village post office with a red roof. Keep the lower middle calm.\n- a wide view of a tiny white roadside chapel with flowers between two trees. Keep the lower middle calm.\n\nRow 2, left to right:\n- a wide view of a culture centre with columns and a red theatre curtain in the doorway. Keep the lower middle calm.\n- a wide view of a sloping village football pitch with a goal, a ball and a sheep. Keep the lower middle calm.\n\nRow 3, left to right:\n- a wide view of a tiny village shop with a striped awning. Keep the lower middle calm.\n- a wide view of a Saturday market with three striped stalls full of vegetables. Keep the lower middle calm."
+ },
+ {
+  "n": 11,
+  "cols": 3,
+  "rows": 3,
+  "aspect": "3:4",
+  "items": [
+   "cover/plain",
+   "cover/stripe",
+   "cover/dots",
+   "cover/checks",
+   "cover/gossip",
+   "cover/notes",
+   "cover/fences",
+   "cover/stamps",
+   "cover/sun"
+  ],
+  "prompt": "Create one single image with aspect ratio 3:4: a contact sheet of 9 separate pictures in a strict grid of 3 columns and 3 rows. All cells are exactly the same size and upright (portrait, 3:4). Between the cells and all around the outside there is a thick, perfectly straight band of flat pure magenta (#ff00ff). Magenta appears nowhere else. Nothing crosses from one cell into another.\n\nStyle for all pictures: Polish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. In every picture: one clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. No text, no letters, no numbers, no logo, no captions.\nPaper colours: egg-yolk yellow #ffc21a, red #e3262e, orange #ff9d2e, blue #3fb7e8, dark blue #1459a8, meadow green #8fd14a, leaf green #1f9a50, lilac #b48be8, purple #5b2fb0, salmon #ff8f6b, white, black #17131c.\n\nRow 1, left to right:\n- a symmetrical pattern: a proud red folk rooster among leaves. Background: red or blue.\n- a symmetrical pattern: vertical stripes of a traditional striped folk skirt with a band of flowers near the bottom. Background: red or blue.\n- a symmetrical pattern: scattered large red poppies. Background: red or blue.\n\nRow 2, left to right:\n- a symmetrical pattern: a blue and white checked kitchen oilcloth with one big flower in the middle. Background: red or blue.\n- a symmetrical pattern: six small house windows, one lit with a watching silhouette. Background: red or blue.\n- a symmetrical pattern: flowing lines of sheet music with colourful notes. Background: red or blue.\n\nRow 3, left to right:\n- a symmetrical pattern: three rows of picket fence with flowers between. Background: red or blue.\n- a symmetrical pattern: overlapping round postmark rings with check marks, no text. Background: red or blue.\n- a symmetrical pattern: a smiling folk sun with flowers in the corners. Background: red or blue."
+ },
+ {
+  "n": 12,
+  "cols": 1,
+  "rows": 1,
+  "aspect": "1:1",
+  "items": [
+   "dog/pickle"
+  ],
+  "prompt": "Subject: Pickle, a small scruffy white village mutt with one black ear standing up, a black patch over one eye and a green collar with a round yellow tag, sitting and hoping for food, tongue out, whole body visible. Plain flat meadow green background. Papers: meadow green #8fd14a background, orange-red #f0522b, pale lime #d9f09a, dark green #1f9a50, white, black #17131c.\nPolish folk paper cut-out art (wycinanki): layered sheets of coloured paper glued on top of each other, crisp scissor-cut edges, each shape sitting on a slightly larger black paper silhouette, small white snipped details, tiny folk flowers and leaves as decoration, faint real paper texture and very soft shadows between layers. Bold, simple, a little funny and warm. One clear subject, large and centred, readable at thumbnail size. Original characters only: nobody should resemble a real person, an actor or a character from any film or series. Fill the whole frame edge to edge. No text, no letters, no numbers, no logo, no border, no frame.\nSquare picture."
+ }
+]

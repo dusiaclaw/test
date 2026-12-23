@@ -205,3 +205,4 @@ p{margin:0 0 10px;max-width:66ch}button{font:inherit;color:inherit;background:no
 [data-look=poster] :is(.panel,.r-lanes>div,.curio>.art){--e1:#dfa63a;--e2:#b8412f;--e3:#8fb0a8}
 .phen.un,.curio.un{border-color:color-mix(in srgb,currentColor 55%,transparent)}
 .lane{background:none}.versus p{max-width:26ch}
+#dog img{border-radius:50%;border:2px solid var(--k)}
